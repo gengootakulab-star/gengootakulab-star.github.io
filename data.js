@@ -7,6 +7,7 @@ const TOOLS=[
 {name:"モンゴル文字 縦書き単語帳",sub:"縦に書く文字を分けてみる",desc:"モンゴル語の単語を、伝統的なモンゴル文字の縦書きで表示します。1文字ずつに分けて、語頭・語中・語末の形を調べられます。",tags:["モンゴル語","分解"],href:"/mongol-bichig/"}
 ];
 const NOTES=[
+{lang:["FINNISH"],theme:"GRAMMAR",title:"格が15個?フィンランド語の格は、日本語の助詞だと思えば怖くない",desc:"15個の格も、名詞にくっつく日本語の助詞だと思えば身近に。場所の6つの格を3×2の表で整理し、よく使う順に、タップできる表とクイズで調べてみました。",date:"2026-11-30",href:"note-finnish-cases.html"},
 {lang:["SWAHILI"],theme:"GRAMMAR",title:"Wajapani wawili wanaongea Kijapani。早口言葉みたいなスワヒリ語の名詞クラス",desc:"名詞の頭の部品が、形容詞にも動詞にもコピーされて文がそろう。人・言葉・国の言い分けから、場所のグループ、単数と複数の切り替え、仕分けクイズまで調べてみました。",date:"2026-11-30",href:"note-swahili-noun-classes.html"},
 {lang:["KHMER"],theme:"TOOLS",title:"クメール語の「見えない区切り」　単語分解ツールの読みを直してみた",desc:"クメール語の単語分解ツールで、複合語の読みがずれていました。文字には書かれない「語の切れ目」をどう見分けるか、直し方と残った課題をまとめました。",date:"2026-11-19",href:"note-khmer-compound-reading.html"},
 {lang:["ENGLISH","JAPANESE","MONGOLIAN","HINDI","KHMER"],theme:"ESSAY",title:"なんでこんなに面倒なの？言葉の「非合理」には、ちゃんと理由があった",desc:"英語の不規則動詞、日本語の音便、形が変わるモンゴル文字、ヒンディー語のそり舌音、消えるクメール語の r。学習者には面倒に見える仕組みが、なぜ生まれて残ったのかを調べてみました。",date:"2026-11-18",href:"note-why-irregular.html"},
