@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wajapani wawili wanaongea Kijapani。早口言葉みたいなスワヒリ語の名詞クラス | 言語オタクの多言語学習ラボ</title>
+<meta name="description" content="スワヒリ語の名詞は、頭の部品でグループ(名詞クラス)に分かれ、文のあちこちが同じ音でそろいます。人・言葉・国の言い分け、全グループの一覧、単数と複数の切り替え、仕分けクイズで調べてみました。">
+<link rel="canonical" href="https://gengootakulab-star.github.io/note-swahili-noun-classes.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Wajapani wawili wanaongea Kijapani。早口言葉みたいなスワヒリ語の名詞クラス"><meta property="og:description" content="スワヒリ語の名詞は、頭の部品でグループに分かれ、文のあちこちが同じ音でそろいます。人・言葉・国の言い分けから、仕分けクイズまで。"><meta property="og:image" content="https://gengootakulab-star.github.io/icon-512.png"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="180x180" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.sw-big{font-size:22px;font-weight:700;text-align:center;margin:16px 0 4px;line-height:1.6}
+.sw-ja{text-align:center;color:var(--mute);font-size:14px;margin:0 0 16px}
+.px{color:var(--ac);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.box{background:var(--card);border:1px solid var(--sand);border-radius:var(--r);padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(32,54,74,.06)}
+.box .en{display:block;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--sand);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts button.ng{border-color:var(--ac);color:var(--ac);text-decoration:line-through}
+.trio{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(min-width:560px){.trio{grid-template-columns:repeat(4,1fr)}}
+.trio div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.trio b{display:block;font-size:20px}
+.trio span{font-size:13px;color:var(--mute)}
+.prose table.cls{display:table;width:100%;font-size:14px;margin:12px 0}
+.cls th{font-size:12px;font-weight:500;text-align:left;background:var(--bg)}
+.cls td:first-child{white-space:nowrap;font-family:Fraunces,Georgia,serif}
+.cls .grp td{background:var(--bg);font-weight:700;font-size:13px}
+.qword{font-size:30px;font-weight:700;text-align:center;margin:8px 0 0}
+.qcount{text-align:center;color:var(--mute);font-size:13px;margin:0}
+.qfb{min-height:3.6em;font-size:15px;margin:8px 0}
+.qnext{min-height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--ac);color:#fff;font:inherit;font-weight:500;cursor:pointer}
+.small{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body data-page="notes.html">
+<main id="main">
+<article class="wrap page prose">
+<p><a href="notes.html">← NOTES</a></p>
+<span class="en">SWAHILI · GRAMMAR</span>
+<h1>Wajapani wawili wanaongea Kijapani。早口言葉みたいなスワヒリ語の名詞クラス</h1>
+<p style="color:var(--mute);font-size:14px"><time datetime="2026-11-30">2026-11-30</time></p>
+
+<p class="sw-big" lang="sw"><span class="px">Wa</span>japani <span class="px">wa</span>wili <span class="px">wa</span>naongea <span class="px">Ki</span>japani.</p>
+<p class="sw-ja">2人の日本人が、日本語を話している。</p>
+<p>声に出して読んでみてください。wa、wa、wa……と、なんだか早口言葉みたいになりませんか?</p>
+<p>前回の記事「<a href="note-swahili-verbs.html">タモリさんのあれは本物?スワヒリ語は1語で文になる</a>」の寄り道で、kitabu(本)の複数形は vitabu だと書きました。アラビア語から来た言葉なのに、頭の ki- がスワヒリ語の部品だと思われて、vi- に入れ替わったのでした。</p>
+<p>では、その ki- や vi- は、そもそも何者なのでしょう。今回は、スワヒリ語の文法でいちばん有名な「名詞クラス」を調べてみました。</p>
+
+<h2>1. 頭の部品で、人・言葉・国を言い分ける</h2>
+<p>まずは、いちばん分かりやすい例からです。スワヒリ語では、同じ語根に違う部品を付けると、意味が変わります。</p>
+<div class="trio" lang="sw">
+<div><b><span class="px">M</span>japani</b><span lang="ja">日本人(1人)</span></div>
+<div><b><span class="px">Wa</span>japani</b><span lang="ja">日本人(複数)</span></div>
+<div><b><span class="px">Ki</span>japani</b><span lang="ja">日本語</span></div>
+<div><b><span class="px">U</span>japani</b><span lang="ja">日本</span></div>
+</div>
+<p>m- は人1人、wa- は人の複数、ki- は言葉、u- は国です。ただし、日本はふつう Japani と呼ばれることも多く、Ujapani は教材の国名リストなどで見かける形です。</p>
+<p>ドイツなら Mjerumani(ドイツ人)、Kijerumani(ドイツ語)、Ujerumani(ドイツ)。イギリスなら Mwingereza、Kiingereza(英語)、Uingereza(イングランド)。同じ仕組みが、きれいにそろっています。</p>
+<p>そして、言語の名前の Kiswahili も、ここで正体が分かります。ki- + swahili で「スワヒリの言葉」です。話す人は Mswahili(1人)、Waswahili(複数)。Uswahili は、スワヒリの文化を指す言葉として紹介されています。</p>
+<p>スワヒリ語で話しているとき、「スワヒリ語」の ki- を毎回口にしているわけです。言葉の名前そのものに、文法が入っているのがおもしろいところです。</p>
+
+<h2>2. 名詞クラスとは?名詞の「グループ」のこと</h2>
+<p>スワヒリ語の名詞は、頭の部品によっていくつかのグループに分かれます。これが名詞クラスです。</p>
+<p>フランス語やドイツ語の男性名詞・女性名詞に似ていますが、スワヒリ語は数がずっと多く、数え方によって15〜18ほどになります。研究では、スワヒリ語を含むバントゥー諸語で共通の番号(1番、2番……)を使って呼びます。</p>
+<p>もう1つの大事な特徴は、単数と複数で別のグループになることです。たとえば mtu(人)は1番、watu(人々)は2番。だから「1/2」のように、2つの番号をペアで書きます。</p>
+<p>日本語の助数詞(1本、1枚、1匹)を思い浮かべると、少し近いかもしれません。長いものは「本」、平たいものは「枚」のように、なんとなく意味でまとまっています。スワヒリ語のグループも、人、木、物、動物など、ゆるやかに意味でまとまっています。ただし、例外もたくさんあります。</p>
+
+<h2>3. ぜんぶのグループを並べてみた</h2>
+<p>場所を表すグループまで、全部並べました。表は横にスクロールできます。</p>
+<table class="cls">
+<thead><tr><th>番号</th><th>部品</th><th>例</th><th>よく入るもの</th></tr></thead>
+<tbody>
+<tr><td>1 / 2</td><td lang="sw">m- / wa-</td><td lang="sw">mtu / watu<br><span class="small" lang="ja">人 / 人々</span></td><td>人</td></tr>
+<tr><td>3 / 4</td><td lang="sw">m- / mi-</td><td lang="sw">mti / miti<br><span class="small" lang="ja">木</span></td><td>木・植物、体の部分(mkono 手)など</td></tr>
+<tr><td>5 / 6</td><td lang="sw">ji-(なしも) / ma-</td><td lang="sw">jicho / macho<br><span class="small" lang="ja">目</span></td><td>いろいろ。大きいもの。6番だけの maji(水)のような量の言葉も</td></tr>
+<tr><td>7 / 8</td><td lang="sw">ki- / vi-</td><td lang="sw">kitabu / vitabu<br><span class="small" lang="ja">本</span></td><td>物・道具、小さいもの、言語、やり方</td></tr>
+<tr><td>9 / 10</td><td lang="sw">n-(なしも) / n-</td><td lang="sw">nyumba / nyumba<br><span class="small" lang="ja">家</span></td><td>動物、外来語など。単数と複数が同じ形</td></tr>
+<tr><td>11</td><td lang="sw">u-</td><td lang="sw">ukuta / kuta<br><span class="small" lang="ja">壁</span></td><td>細長いものなど。国名も。複数は10番</td></tr>
+<tr><td>14</td><td lang="sw">u-</td><td lang="sw">uhuru<br><span class="small" lang="ja">自由</span></td><td>抽象的なこと。ふつう複数はない</td></tr>
+<tr><td>15</td><td lang="sw">ku-</td><td lang="sw">kusoma<br><span class="small" lang="ja">読むこと</span></td><td>「〜すること」(動詞の名詞形)</td></tr>
+<tr class="grp"><td colspan="4">場所を表すグループ</td></tr>
+<tr><td>16</td><td lang="sw">pa-</td><td lang="sw">mahali<br><span class="small" lang="ja">場所</span></td><td>ちょうどその場所</td></tr>
+<tr><td>17</td><td lang="sw">ku-</td><td lang="sw">nyumbani kuna …</td><td>そのあたり、方向</td></tr>
+<tr><td>18</td><td lang="sw">mu- / m-</td><td lang="sw">nyumbani mna …</td><td>〜の中</td></tr>
+</tbody>
+</table>
+<p>番号が12番と13番だけ飛んでいるのに気づきましたか?実は、ほかのバントゥー語には12番・13番(ka- / tu- など、小さいものを表すことが多い)を持つ言語もあります。共通の番号で呼んでいるので、スワヒリ語にないグループは欠番になるのです。</p>
+<p>場所の3つのグループは、ちょっと特別です。部品の付いた名詞は mahali(場所)の1語だけで、ふだんは名詞の後ろに -ni を付けて場所にします(nyumba 家 → nyumbani 家で)。そのうえで、文のほかの部分に pa- / ku- / mu- が現れます。</p>
+
+<h2>4. グループが文全体を染める</h2>
+<p>名詞クラスがおもしろいのは、ここからです。名詞の頭の部品が、形容詞にも、動詞にも、「私の」のような言葉にも、コピーされていきます。名詞が文全体を自分の色に染めていく感じです。</p>
+<p>ボタンでグループを選んで、単数と複数を切り替えてみてください。色の付いた部分が、一斉に変わります。</p>
+
+<div class="box" id="flip">
+<span class="en">TRY IT · 単数と複数を切り替える</span>
+<div class="opts" role="group" aria-label="グループを選ぶ" id="flip-cls"></div>
+<div class="opts" role="group" aria-label="単数か複数か" id="flip-num">
+<button type="button" aria-pressed="true" data-n="sg">単数</button><button type="button" aria-pressed="false" data-n="pl">複数</button>
+</div>
+<p class="sw-big" lang="sw" id="flip-sw" aria-live="polite"></p>
+<p class="sw-ja" id="flip-ja"></p>
+<p class="small" id="flip-note"></p>
+</div>
+
+<p>7/8 の文では、ki- が changu の ch-、vi- が vyangu の vy- にもなっています。後ろが母音のときは、ki は ch、vi は vy になります。chakula(食べ物)も、実は ki- のグループの仲間です。</p>
+<p>反対に、9/10 の文では名詞も形容詞も変わらず、動詞の頭(i- → zi-)だけで単数か複数かが分かります。グループによって、どこに印が出るかが違うのです。</p>
+
+<h3>場所の3つのグループで遊んでみる</h3>
+<p>同じ nyumbani(家で)でも、どの場所のグループで受けるかで、景色が少し変わります。</p>
+<div class="box" id="loc">
+<span class="en">TRY IT · 場所のとらえ方を選ぶ</span>
+<div class="opts" role="group" aria-label="場所のグループを選ぶ" id="loc-btn"></div>
+<p class="sw-big" lang="sw" id="loc-sw" aria-live="polite"></p>
+<p class="sw-ja" id="loc-ja"></p>
+</div>
+<p>ただし、今のふだんの会話では kuna がいちばんよく使われ、pana や mna の代わりにもなるといわれます。細かく言い分けたいときに pana や mna を選ぶ、くらいに考えるとよさそうです。</p>
+<p>ここで、前回の記事で取り上げた <span lang="sw">hakuna matata</span>(問題ない)を思い出してください。hakuna は ha-(否定)+ ku-(17番)+ na で、「(そこに)ない」。つまり、あの有名なフレーズにも、場所のグループがこっそり入っていたのです。</p>
+
+<h2>5. 寄り道:文法のグループと、意味がずれるとき</h2>
+<h3>ライオンは、人と同じ形で受ける</h3>
+<p>simba(ライオン)は形の上では 9/10 のグループです。でも、形容詞や動詞は人の 1/2 の形で受けるのが標準的です。</p>
+<p class="sw-big" lang="sw">Simba <span class="px">m</span>kubwa <span class="px">a</span>melala.</p>
+<p class="sw-ja">大きなライオンが寝ている。</p>
+<p>9/10 の形なら kubwa、imelala となるところが、mkubwa、amelala になっています。生き物は、名詞の形より「生きているもの」という意味が勝つわけです。ただし、地域やくだけた話し方では、名詞の形どおりのグループで受けることもあるそうです。</p>
+<h3>グループを移すと、大きさが変わる</h3>
+<p>グループを移して、大きさの感じを足すこともできます。</p>
+<ul>
+<li><span lang="sw">mtu</span>(人)を 5/6 のグループに移すと <span lang="sw">jitu</span>(巨人)</li>
+<li><span lang="sw">mtoto</span>(子ども)を 7/8 のグループに移すと <span lang="sw">kitoto</span>(ちっちゃな子)</li>
+</ul>
+<p>ki- は小さいもの、ji- は大きいもの。ただし、どの名詞でも自由に作れるわけではなく、決まった組み合わせとして覚えるものも多いようです。kitoto は、かわいがる気持ちにも、見下す気持ちにもなるそうなので、使うときは注意です。</p>
+<h3>「早口言葉」という言葉にも</h3>
+<p>スワヒリ語で早口言葉は <span lang="sw">kitanza ndimi</span>、複数形は <span lang="sw">vitanza ndimi</span> です。ki- / vi- のグループの言葉で、ndimi は ulimi(舌)の複数形です(11番 → 10番)。早口言葉という言葉の中にも、2つのグループが入っていました。</p>
+
+<h2>6. 仕分けクイズ:この名詞はどのグループ?</h2>
+<p>名詞を見て、どのグループに入るか選んでみてください。頭の部品がヒントですが、ひっかけもまぜています。</p>
+<div class="box" id="quiz">
+<span class="en">QUIZ · グループに仕分ける</span>
+<p class="qcount" id="q-count"></p>
+<p class="qword" lang="sw" id="q-word"></p>
+<p class="sw-ja" id="q-mean"></p>
+<div class="opts" role="group" aria-label="グループを選ぶ" id="q-opts"></div>
+<p class="qfb" id="q-fb" aria-live="polite"></p>
+<button type="button" class="qnext" id="q-next" hidden>次へ</button>
+</div>
+
+<h2>7. リズムの話:そろう音は、ただの偶然?</h2>
+<p>前回、スワヒリ語を学ぶきっかけの1つとして、「リズム感が言語に表れているか」が気になると書きました。</p>
+<p>名詞クラスを調べてみて思ったのは、同じ頭の音が文の中で何度もくり返されるということです。vitabu vyangu vikubwa vimepotea のように、vi、vy、vi、vi と音がそろうと、韻をふんでいるような響きになります。言語学では、このように同じ音の部品がそろう一致を「頭韻的な一致」と呼ぶこともあるようです。</p>
+<p>ただ、これはあくまで文法の仕組みで、リズムのために生まれたものではないはずです。それでも、この音のくり返しが、スワヒリ語の歌やラップの言葉遊びと相性がいいのでは……というのは、私の想像です。いつか、ケニアに住む友人に聞いてみたいと思います。</p>
+
+<h2>8. ツールで試してみる</h2>
+<p>サイトの「スワヒリ語 動詞の分解・組み立て」ツールは、名詞クラスの主語や目的語にも対応しています。今回の例を入れてみると、どの部品がどのグループなのかを色分けして見られます。</p>
+<ul>
+<li><a href="/swahili-words/?w=vimeanguka" lang="sw">vimeanguka</a>(それら〔vi- の物〕が落ちた)</li>
+<li><a href="/swahili-words/?w=hakuna" lang="sw">hakuna</a>(ない)</li>
+</ul>
+<p><a class="btn" href="/swahili-words/">ツールを開く</a></p>
+
+<h2>9. まとめ:名詞が、文の色を決める</h2>
+<p>名詞クラスは、最初は「覚えるグループが多すぎる!」と思っていました。でも調べてみると、名詞が文全体の色を決めて、ほかの言葉がその色に合わせていく、という1つの仕組みでした。</p>
+<p>ki- は言葉、wa- は人々、u- は国。そう分かってから Kiswahili という名前を見ると、少し違って見えてきます。</p>
+<p class="closing" lang="sw">Wajapani wawili wanaongea Kiswahili!</p>
+<p>次は、2人の日本人が、スワヒリ語を話せるようになる番です。</p>
+
+<p class="small">スワヒリ語の例文は資料で確認していますが、ネイティブの方の確認はまだです。誤りに気づいたら、ページ下のフォームから教えていただけるとうれしいです。</p>
+
+<h2>参考</h2>
+<ul style="font-size:14px">
+<li><a href="https://en.wikipedia.org/wiki/Swahili_grammar" target="_blank" rel="noopener">Swahili grammar(Wikipedia 英語版)</a>:名詞クラスの一覧、一致の例、生き物の一致、場所のグループ</li>
+<li><a href="https://en.wiktionary.org/wiki/Appendix:Swahili_noun_classes" target="_blank" rel="noopener">Appendix:Swahili noun classes(Wiktionary)</a>:各グループの部品と使い方</li>
+<li>Wiktionary「Ujerumani」「Kijerumani」「Uingereza」「jitu」「kitanza ndimi」:語の形と成り立ち</li>
+<li><a href="https://kiswahili.ku.edu/sites/kiswahili/files/documents/lessons/lesson_07.pdf" target="_blank" rel="noopener">Kiswahili Lesson 7</a>・<a href="https://kiswahili.ku.edu/sites/kiswahili/files/documents/lessons/Lesson_09.pdf" target="_blank" rel="noopener">Lesson 9(University of Kansas)</a>:国名の U-、言語名の Ki-、各グループに入る名詞</li>
+<li><a href="https://africa.uga.edu/Kiswahili/doe/unit_03/unit3grammar.html" target="_blank" rel="noopener">KIKO Unit 3 Grammar(University of Georgia)</a>:nyumbani pana / kuna / mna wageni の例</li>
+<li><a href="https://wisc.pb.unizin.org/dini/?p=443" target="_blank" rel="noopener">Appendix: Noun Class(University of Wisconsin)</a>:番号とグループの対応、生き物の一致</li></ul>
+</article>
+</main>
+<script>
+(function(){
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+/* [部品, 残り] の並び。部品が空なら色を付けない */
+var render=function(segs){return segs.map(function(w){return(w[0]?'<span class="px">'+esc(w[0])+'</span>':"")+esc(w[1])}).join(" ")+"."};
+function pick(group,btn){group.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn)})}
+
+/* 4. 単数と複数 */
+var FLIP=[
+{k:"1/2",sg:[["M","toto"],["m","dogo"],["a","melala"]],pl:[["Wa","toto"],["wa","dogo"],["wa","melala"]],ja:["小さい子どもが寝ている。","小さい子どもたちが寝ている。"],note:"人のグループ。m- が wa- にそろって変わります。"},
+{k:"3/4",sg:[["M","ti"],["m","refu"],["u","meanguka"]],pl:[["Mi","ti"],["mi","refu"],["i","meanguka"]],ja:["高い木が倒れた。","高い木々が倒れた。"],note:"名詞と形容詞は m- → mi-、動詞は u- → i- です。"},
+{k:"5/6",sg:[["","Tunda"],["","kubwa"],["li","meiva"]],pl:[["Ma","tunda"],["ma","kubwa"],["ya","meiva"]],ja:["大きな果物が熟した。","大きな果物がいくつも熟した。"],note:"単数は名詞にも形容詞にも部品がなく、動詞の li- だけが印です。"},
+{k:"7/8",sg:[["Ki","tabu"],["ch","angu"],["ki","kubwa"],["ki","mepotea"]],pl:[["Vi","tabu"],["vy","angu"],["vi","kubwa"],["vi","mepotea"]],ja:["私の大きな本がなくなった。","私の大きな本(何冊も)がなくなった。"],note:"「私の」(-angu)の前では ki が ch、vi が vy になります。"},
+{k:"9/10",sg:[["","Nyumba"],["","nzuri"],["i","mejengwa"]],pl:[["","Nyumba"],["","nzuri"],["zi","mejengwa"]],ja:["きれいな家が建てられた。","きれいな家々が建てられた。"],note:"名詞も形容詞も同じ形。単数か複数かは、動詞の i- / zi- で分かります。"},
+{k:"11/10",sg:[["U","kuta"],["m","refu"],["u","meanguka"]],pl:[["","Kuta"],["n","defu"],["zi","meanguka"]],ja:["長い壁が倒れた。","長い壁がいくつも倒れた。"],note:"複数は10番のグループに移ります。-refu は10番では ndefu になります。"},
+{k:"生き物",sg:[["","Simba"],["m","kubwa"],["a","melala"]],pl:[["","Simba"],["wa","kubwa"],["wa","melala"]],ja:["大きなライオンが寝ている。","大きなライオンたちが寝ている。"],note:"simba は形の上では 9/10 ですが、生き物なので人の 1/2 の形で受けます。"}
+];
+var fc=document.getElementById("flip-cls"),fn=document.getElementById("flip-num"),cur=3,num="sg";
+fc.innerHTML=FLIP.map(function(f,i){return'<button type="button" aria-pressed="'+(i===cur)+'" data-i="'+i+'">'+esc(f.k)+'</button>'}).join("");
+function drawFlip(){var f=FLIP[cur];document.getElementById("flip-sw").innerHTML=render(f[num]);document.getElementById("flip-ja").textContent=f.ja[num==="sg"?0:1];document.getElementById("flip-note").textContent=f.note}
+fc.onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;pick(fc,b);drawFlip()};
+fn.onclick=function(e){var b=e.target.closest("button");if(!b)return;num=b.dataset.n;pick(fn,b);drawFlip()};
+drawFlip();
+
+/* 場所の3つのグループ */
+var LOC=[
+{k:"16 pa-",sw:[["","Nyumbani"],["pa","na"],["","wageni"]],ja:"家(のその場所)に、お客さんがいる。"},
+{k:"17 ku-",sw:[["","Nyumbani"],["ku","na"],["","wageni"]],ja:"家(のあたり)に、お客さんがいる。"},
+{k:"18 mu-",sw:[["","Nyumbani"],["m","na"],["","wageni"]],ja:"家の中に、お客さんがいる。"}
+];
+var lb=document.getElementById("loc-btn");
+lb.innerHTML=LOC.map(function(l,i){return'<button type="button" aria-pressed="'+(i===1)+'" data-i="'+i+'">'+esc(l.k)+'</button>'}).join("");
+function drawLoc(i){document.getElementById("loc-sw").innerHTML=render(LOC[i].sw);document.getElementById("loc-ja").textContent=LOC[i].ja}
+lb.onclick=function(e){var b=e.target.closest("button");if(!b)return;pick(lb,b);drawLoc(+b.dataset.i)};
+drawLoc(1);
+
+/* 6. 仕分けクイズ */
+var G=["m- / wa-","m- / mi-","ji- / ma-","ki- / vi-","n- / n-","u- / n-"];
+var Q=[
+{w:"mwalimu",m:"先生",a:0,fb:"複数は walimu。人のグループです。母音の前では m- が mw- になります。"},
+{w:"kiatu",m:"くつ",a:3,fb:"複数は viatu。物のグループです。"},
+{w:"mkono",m:"手",a:1,fb:"複数は mikono。m- で始まっても、人ではないので 3/4 です。体の部分がよく入ります。"},
+{w:"gari",m:"車",a:2,fb:"複数は magari。単数に ji- が付かない言葉も、このグループには多いです。"},
+{w:"chakula",m:"食べ物",a:3,fb:"ひっかけです。複数は vyakula。母音の前の ki- が ch- になった形です。"},
+{w:"ndizi",m:"バナナ",a:4,fb:"複数も ndizi。単数と複数が同じ形のグループです。"},
+{w:"ukuta",m:"壁",a:5,fb:"複数は kuta。11番の u- は、複数になると10番に移ります。"},
+{w:"mji",m:"町",a:1,fb:"複数は miji。人ではないので 3/4 です。"},
+{w:"jicho",m:"目",a:2,fb:"複数は macho。ji- が ma- に変わります。"},
+{w:"simba",m:"ライオン",a:4,fb:"形は 9/10 で、複数も simba。ただし、形容詞や動詞は人の 1/2 の形で受けます。"},
+{w:"kompyuta",m:"コンピューター",a:4,fb:"外来語の多くは、形の変わらない 9/10 に入ります。"},
+{w:"ufunguo",m:"かぎ",a:5,fb:"複数は funguo。u- が取れて10番に移ります。"},
+{w:"mtoto",m:"子ども",a:0,fb:"複数は watoto。グループを移すと kitoto(ちっちゃな子)にもなります。"},
+{w:"kiti",m:"いす",a:3,fb:"複数は viti。"}
+];
+function shuffle(){var a=Q.map(function(_,i){return i});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,10)}
+var qi=0,score=0,order=shuffle();
+var qo=document.getElementById("q-opts"),qf=document.getElementById("q-fb"),qn=document.getElementById("q-next");
+function drawQ(){
+ if(qi>=order.length){document.getElementById("q-count").textContent="おしまい";document.getElementById("q-word").textContent=score+" / "+order.length;document.getElementById("q-mean").textContent=score===order.length?"全問正解です!":"ひっかけの chakula や simba は、まちがえやすいところです。";qo.innerHTML="";qf.textContent="";qn.textContent="もう一度";qn.hidden=false;return}
+ var q=Q[order[qi]];
+ document.getElementById("q-count").textContent=(qi+1)+" / "+order.length;
+ document.getElementById("q-word").textContent=q.w;
+ document.getElementById("q-mean").textContent=q.m;
+ qo.innerHTML=G.map(function(g,i){return'<button type="button" data-i="'+i+'" lang="sw">'+esc(g)+'</button>'}).join("");
+ qf.textContent="";qn.hidden=true;
+}
+qo.onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var q=Q[order[qi]],i=+b.dataset.i;
+ qo.querySelectorAll("button").forEach(function(x){x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("ok")});
+ if(i===q.a){score++;qf.textContent="正解!"+q.fb}else{b.classList.add("ng");qf.textContent="正解は "+G[q.a]+" です。"+q.fb}
+ qn.textContent=qi+1<order.length?"次へ":"結果を見る";qn.hidden=false;qn.focus()};
+qn.onclick=function(){if(qi>=order.length){qi=0;score=0;order=shuffle()}else{qi++}drawQ()};
+drawQ();
+})();
+</script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
