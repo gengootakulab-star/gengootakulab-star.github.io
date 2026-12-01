@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>沖縄ルートナビ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 実用的・落ち着いた、道路案内板のように一目でわかる
+   IDEA: 道路の案内標識(青地に白文字)
+   PICTURE: 地図そのもの(渋滞色付きルート+取締り重点区間)
+   COLOUR: 標識ブルー、白、取締りの赤
+   LAYOUT: 上に地図、下に操作とルート比較(スマホ縦前提) */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0f1722);--card:light-dark(#fff,#18222f);--ink:light-dark(#14202e,#e8eef5);--mute:light-dark(#5a6878,#9aa8b8);--sign:#1f4fa3;--red:#d93636;--ok:#1e9e5a;--slow:#f0a020;--line:light-dark(#dbe1e8,#2a3646)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif}
+header{background:var(--sign);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:900;letter-spacing:.02em}
+header .sub{font-size:13px;opacity:.85}
+#map{height:52vh;min-height:320px;background:var(--line);position:relative}
+#map .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
+main{max-width:900px;margin:0 auto;padding:12px 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 8px}
+label{font-size:13px;color:var(--mute);display:block;margin:8px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #6b9cf0;outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:34px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:10px 18px;border:0;border-radius:10px;background:var(--sign);color:#fff;cursor:pointer;width:100%;margin-top:12px}
+.btn.sub2{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400;width:auto;margin-top:0}
+.btn.sub2.on{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.check input{width:22px;height:22px}
+.route{border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;cursor:pointer}
+.route.best{border-color:var(--sign)}
+.route .t{font-size:26px;font-weight:900;white-space:nowrap}
+.route .meta{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin:4px 4px 0 0;white-space:nowrap}
+.tag.best{background:var(--sign);color:#fff}.tag.jam{background:#fde2e2;color:#a31d1d}.tag.slow{background:#fff1d6;color:#8a5800}.tag.pol{background:var(--red);color:#fff}.tag.rep{background:#e4e9f0;color:#2a3646}
+.zone{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.zone:first-child{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:4px;background:#9aa8b8}
+.dot.on{background:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+.err{color:var(--red);font-weight:700;margin-top:8px}
+#rpanel{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 30px #0004;display:none;z-index:9;width:min(94vw,420px)}
+#rpanel .chips .chip{font-size:15px;min-height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:4px}
+a{color:#3b78e7}
+</style>
+</head>
+<body>
+<header><h1>沖縄ルートナビ</h1><span class="sub">中南部〜那覇|渋滞・取締り重点区間・自分の投稿</span></header>
+<div id="map"><div class="ph" id="ph">APIキーを設定すると地図とリアルタイム渋滞が表示されます</div></div>
+<main>
+
+<section class="card" id="keyCard">
+  <h2>初回設定:Google APIキー</h2>
+  <p class="note">Google Cloudで「Maps JavaScript API」と「Routes API」を有効にしたキーを入力してください。キーはこの端末のブラウザにだけ保存されます。必ずキーの制限(HTTPリファラー:<code>https://gengootakulab-star.github.io/route-okinawa/*</code>、API:上の2つだけ)と、予算アラートを設定してください。</p>
+  <input id="key" type="password" placeholder="AIza..." autocomplete="off">
+  <button class="btn" id="saveKey">保存して地図を読み込む</button>
+</section>
+
+<section class="card">
+  <h2>ルート検索</h2>
+  <div class="row">
+    <div><label for="from">出発地</label><input id="from" placeholder="例:中城村役場"></div>
+    <div><label for="to">目的地</label><input id="to" placeholder="例:沖縄県庁"></div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="row">
+    <div><label for="when">出発</label>
+      <select id="when"><option value="0">今すぐ</option><option value="15">15分後</option><option value="30">30分後</option><option value="60">1時間後</option><option value="custom">時刻を指定</option></select></div>
+    <div id="customWrap" hidden><label for="at">出発時刻</label><input id="at" type="datetime-local"></div>
+  </div>
+  <label class="check"><input type="checkbox" id="tolls"> 有料道路(沖縄道・那覇空港道)を避ける</label>
+  <button class="btn" id="go">最適ルートを探す</button>
+  <div id="msg"></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>順調</span><span><i style="background:var(--slow)"></i>混雑</span><span><i style="background:var(--red)"></i>渋滞</span><span><i style="background:var(--red);height:9px;opacity:.45"></i>取締り重点区間</span></div>
+  <div id="routes"></div>
+</section>
+
+<section class="card">
+  <h2>自分の投稿(工事・事故・取締りなど)</h2>
+  <p class="note">「投稿モード」をオンにして地図をタップすると、その地点を記録できます。取締り・渋滞・事故は数時間、工事は7日で自動的に消えます。投稿はこの端末だけに保存されます(助手席の人が操作してください)。</p>
+  <button class="btn sub2" id="repMode">投稿モード:オフ</button>
+  <div id="repList" style="margin-top:8px"></div>
+</section>
+
+<section class="card">
+  <h2>県警の速度取締り重点区間</h2>
+  <p class="note">沖縄県警の「速度取締り指針」をもとにした<strong>おおよその区間</strong>です。重点時間帯に入っている区間を赤で示します。重点以外の場所・時間帯でも取締りは行われます。指針の年度が古いものもあるため、最新版を<a href="https://www.police.pref.okinawa.jp/" target="_blank" rel="noopener">沖縄県警サイト</a>でご確認ください。</p>
+  <div id="zones"></div>
+</section>
+
+<section class="card">
+  <h2>工事・規制の公式情報</h2>
+  <p class="note">リアルタイムの工事・通行止めは以下の公式サイトでご確認ください。</p>
+  <ul>
+    <li><a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">JARTIC 日本道路交通情報センター</a></li>
+    <li><a href="https://ihighway.jp/" target="_blank" rel="noopener">NEXCO西日本 iHighway(沖縄道)</a></li>
+    <li><a href="https://www.dc.ogb.go.jp/road/" target="_blank" rel="noopener">沖縄総合事務局 道路情報</a></li>
+  </ul>
+</section>
+</main>
+
+<div id="rpanel">
+  <div style="font-weight:700">この地点に何がありますか?</div>
+  <div class="chips" id="rtypes"></div>
+  <button class="btn sub2" id="rcancel" style="margin-top:8px">キャンセル</button>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const PRESETS=['中城村役場','沖縄県庁','那覇空港','おもろまち駅','浦添市役所','宜野湾市役所','沖縄市役所','イオンモール沖縄ライカム'];
+
+/* 速度取締り重点区間(座標はおおよそ)。hours: [開始,終了] 時。null=時間帯の記載が不明確 */
+const ZONES=[
+ {st:'那覇署',road:'国道330号',area:'古島〜おもろまち',lim:50,hours:[[22,6]],yr:'R3',pts:[[26.2290,127.7040],[26.2235,127.6985],[26.2195,127.6950]]},
+ {st:'那覇署',road:'国道58号',area:'久茂地〜天久',lim:50,hours:[[22,6]],yr:'R3',pts:[[26.2150,127.6790],[26.2225,127.6815],[26.2300,127.6850],[26.2370,127.6900]]},
+ {st:'浦添署',road:'国道58号',area:'勢理客〜港川',lim:50,hours:[[6,24]],yr:'H26',pts:[[26.2440,127.7010],[26.2520,127.7080],[26.2600,127.7150]]},
+ {st:'浦添署',road:'国道330号',area:'西原〜沢岻',lim:50,hours:[[8,20]],yr:'H26',pts:[[26.2560,127.7330],[26.2490,127.7250],[26.2420,127.7180]]},
+ {st:'宜野湾署',road:'国道58号',area:'大謝名〜伊佐',lim:50,hours:[[22,2]],yr:'R3',pts:[[26.2660,127.7230],[26.2780,127.7350],[26.2900,127.7480]]},
+ {st:'沖縄署',road:'国道58号',area:'伊平〜砂辺',lim:null,hours:null,yr:'R3',pts:[[26.3160,127.7590],[26.3240,127.7600],[26.3330,127.7600]]},
+ {st:'沖縄署',road:'国道329号',area:'熱田〜渡口',lim:50,hours:null,yr:'R3',pts:[[26.3070,127.8010],[26.3000,127.7960],[26.2950,127.7920]]},
+ {st:'嘉手納署',road:'国道58号',area:'嘉手納地区',lim:60,hours:[[6,9],[0,2]],yr:'R3',pts:[[26.3500,127.7450],[26.3620,127.7500],[26.3720,127.7560]]},
+ {st:'高速隊',road:'沖縄自動車道',area:'石川IC〜北中城IC',lim:80,hours:[[0,24]],yr:'R3',pts:[[26.4290,127.8330],[26.3830,127.8170],[26.3330,127.7930],[26.3030,127.7900]]}
+];
+const RTYPES={pol:{n:'取締り・検問',h:2,c:'#d93636'},jam:{n:'渋滞',h:3,c:'#f0a020'},acc:{n:'事故',h:3,c:'#7a2bd1'},work:{n:'工事・車線規制',h:24*7,c:'#1f4fa3'}};
+
+const fmtH=h=>h.map(([a,b])=>`${String(a).padStart(2,'0')}:00〜${String(b).padStart(2,'0')}:00`).join('、');
+const isActive=(z,d)=>{if(!z.hours)return null;const h=d.getHours()+d.getMinutes()/60;return z.hours.some(([a,b])=>a<b?h>=a&&h<b:h>=a||h<b)};
+const depDate=()=>{const w=$('when').value;if(w==='custom'){const v=$('at').value;return v?new Date(v):new Date()}return new Date(Date.now()+(+w)*60000)};
+
+/* 距離(m)。近距離用の簡易計算 */
+const dist=(a,b)=>{const R=6371000,la=(a[0]+b[0])/2*Math.PI/180,dx=(b[1]-a[1])*Math.PI/180*Math.cos(la)*R,dy=(b[0]-a[0])*Math.PI/180*R;return Math.hypot(dx,dy)};
+const densify=pts=>{const out=[];for(let i=0;i<pts.length-1;i++){const n=Math.max(1,Math.ceil(dist(pts[i],pts[i+1])/40));for(let k=0;k<n;k++)out.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*k/n,pts[i][1]+(pts[i+1][1]-pts[i][1])*k/n])}out.push(pts[pts.length-1]);return out};
+ZONES.forEach(z=>z.dense=densify(z.pts));
+/* ルートの点の間隔は数百mになることがあるので、ルート側も細かくしてから判定する */
+const passes=(path,dense,th=120)=>{let hit=0;for(const p of dense){if(path.some(q=>Math.abs(q[0]-p[0])<.002&&dist(q,p)<th))hit++}return hit>=Math.max(3,dense.length*.4)};
+
+/* ---- 取締り区間リスト ---- */
+function renderZones(){
+  const d=depDate();
+  $('zones').innerHTML=ZONES.map(z=>{const a=isActive(z,d);
+    return `<div class="zone"><span class="dot ${a?'on':''}"></span><div><strong>${esc(z.road)} ${esc(z.area)}</strong>${a?' <span class="tag pol">重点時間帯</span>':''}<br><span class="note">${esc(z.st)}|${z.lim?z.lim+'km/h':'規制速度は現地で確認'}|${z.hours?fmtH(z.hours):'時間帯は指針PDFで確認'}|指針:${z.yr}</span></div></div>`}).join('');
+  drawZones();
+}
+
+/* ---- 投稿 ---- */
+let reports=store.get('reports',[]).filter(r=>r&&RTYPES[r.t]&&Date.now()<r.exp);
+const saveReps=()=>{store.set('reports',reports)};
+function renderReps(){
+  reports=reports.filter(r=>Date.now()<r.exp);saveReps();
+  const f=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  $('repList').innerHTML=reports.length?reports.slice().reverse().map(r=>`<div class="zone"><span class="dot" style="background:${RTYPES[r.t].c}"></span><div>${esc(RTYPES[r.t].n)} <span class="note">${f(r.ts)} 投稿・${f(r.exp)} まで</span> <button class="chip" data-del="${r.id}">削除</button></div></div>`).join(''):'<p class="note">まだ投稿はありません。</p>';
+  drawReps();
+}
+$('repList').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;reports=reports.filter(r=>String(r.id)!==id);renderReps()});
+$('rtypes').innerHTML=Object.entries(RTYPES).map(([k,v])=>`<button class="chip" data-t="${k}">${v.n}</button>`).join('');
+let pending=null,repMode=false;
+$('repMode').onclick=()=>{repMode=!repMode;$('repMode').classList.toggle('on',repMode);$('repMode').textContent='投稿モード:'+(repMode?'オン(地図をタップ)':'オフ');if(map)map.setOptions({draggableCursor:repMode?'crosshair':null})};
+const askReport=ll=>{pending=[ll.lat(),ll.lng()];$('rpanel').style.display='block'};
+$('rtypes').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t||!pending)return;reports.push({id:Date.now(),t,lat:pending[0],lng:pending[1],ts:Date.now(),exp:Date.now()+RTYPES[t].h*3600000});pending=null;$('rpanel').style.display='none';renderReps()});
+$('rcancel').onclick=()=>{pending=null;$('rpanel').style.display='none'};
+
+/* ---- 入力 ---- */
+$('presets').innerHTML=PRESETS.map(p=>`<button class="chip" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+$('presets').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;const f=$('from'),t=$('to');if(!f.value)f.value=p;else t.value=p;saveForm()});
+const saveForm=()=>store.set('form',{from:$('from').value,to:$('to').value,tolls:$('tolls').checked});
+const f0=store.get('form',{});$('from').value=f0.from||'';$('to').value=f0.to||'';$('tolls').checked=!!f0.tolls;
+['from','to','tolls'].forEach(id=>$(id).addEventListener('change',saveForm));
+$('when').onchange=()=>{$('customWrap').hidden=$('when').value!=='custom';renderZones()};
+$('at').onchange=renderZones;
+
+/* ---- Google Maps ---- */
+let map=null,zoneLines=[],repMarkers=[],routeLines=[],lastRoutes=[];
+let KEY=store.get('apikey','');
+$('key').value=KEY;
+if(KEY)$('keyCard').querySelector('h2').textContent='Google APIキー(設定済み)';
+$('saveKey').onclick=()=>{KEY=$('key').value.trim();if(!KEY)return;store.set('apikey',KEY);loadMaps()};
+
+/* キーが拒否されたとき Maps JS が呼ぶ */
+window.gm_authFailure=()=>{$('msg').innerHTML='<p class="err">Google にAPIキーを拒否されました。キー、有効化したAPI、リファラー制限をご確認ください。</p>'};
+
+function loadMaps(){
+  if(window.google&&google.maps&&google.maps.Map){initMap();return}
+  if(document.getElementById('gmaps'))return;
+  window.__initMap=initMap;
+  const s=document.createElement('script');s.id='gmaps';
+  s.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(KEY)}&libraries=geometry&language=ja&region=JP&callback=__initMap&loading=async`;
+  s.async=true;s.onerror=()=>{s.remove();$('ph').textContent='地図を読み込めませんでした。APIキーと有効化したAPIをご確認ください。'};
+  document.head.appendChild(s);
+}
+function initMap(){
+  if(map)return;
+  map=new google.maps.Map($('map'),{center:{lat:26.275,lng:127.75},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false});
+  new google.maps.TrafficLayer().setMap(map);
+  map.addListener('click',e=>{if(repMode)askReport(e.latLng)});
+  $('keyCard').querySelector('h2').textContent='Google APIキー(設定済み)';
+  drawZones();drawReps();
+}
+let iw=null;
+function drawZones(){
+  if(!map)return;zoneLines.forEach(l=>l.setMap(null));
+  const d=depDate();
+  if(!iw)iw=new google.maps.InfoWindow();
+  zoneLines=ZONES.map(z=>{const a=isActive(z,d);const l=new google.maps.Polyline({path:z.pts.map(([lat,lng])=>({lat,lng})),strokeColor:'#d93636',strokeOpacity:a?.55:.2,strokeWeight:a?12:8,zIndex:1,map});
+    /* 区間の上をタップしたとき:投稿モードなら投稿、そうでなければ説明を表示 */
+    l.addListener('click',e=>{if(repMode){askReport(e.latLng);return}
+      iw.setContent(`<div style="font:14px sans-serif;color:#14202e"><b>${esc(z.road)} ${esc(z.area)}</b><br>${esc(z.st)} 取締り重点<br>${z.hours?fmtH(z.hours):'時間帯は要確認'}</div>`);
+      iw.setPosition(e.latLng);iw.open(map)});return l});
+}
+function drawReps(){
+  if(!map)return;repMarkers.forEach(m=>m.setMap(null));
+  repMarkers=reports.map(r=>new google.maps.Marker({position:{lat:r.lat,lng:r.lng},map,title:RTYPES[r.t].n,label:{text:RTYPES[r.t].n.slice(0,1),color:'#fff',fontWeight:'700'},icon:{path:google.maps.SymbolPath.CIRCLE,scale:13,fillColor:RTYPES[r.t].c,fillOpacity:1,strokeColor:'#fff',strokeWeight:2}}));
+}
+
+/* ---- ルート検索(Routes API) ---- */
+const sec=s=>parseInt(String(s||'0').replace('s',''),10)||0;
+const mins=s=>Math.round(s/60);
+const SPEEDC={NORMAL:'#1e9e5a',SLOW:'#f0a020',TRAFFIC_JAM:'#d93636'};
+
+$('go').onclick=async()=>{
+  const msg=$('msg');msg.innerHTML='';
+  if(!KEY){msg.innerHTML='<p class="err">先にAPIキーを設定してください。</p>';return}
+  if(!map||!google.maps.geometry){msg.innerHTML='<p class="err">地図を読み込み中です。少し待ってからもう一度押してください。</p>';loadMaps();return}
+  const from=$('from').value.trim(),to=$('to').value.trim();
+  if(!from||!to){msg.innerHTML='<p class="err">出発地と目的地を入力してください。</p>';return}
+  saveForm();
+  const dep=depDate();
+  const body={origin:{address:from},destination:{address:to},travelMode:'DRIVE',routingPreference:'TRAFFIC_AWARE',computeAlternativeRoutes:true,languageCode:'ja',regionCode:'JP',extraComputations:['TRAFFIC_ON_POLYLINE'],routeModifiers:{avoidTolls:$('tolls').checked}};
+  if(dep.getTime()>Date.now()+60000)body.departureTime=dep.toISOString();
+  $('go').disabled=true;$('go').textContent='検索中…';
+  try{
+    const res=await fetch('https://routes.googleapis.com/directions/v2:computeRoutes',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':KEY,'X-Goog-FieldMask':'routes.duration,routes.staticDuration,routes.distanceMeters,routes.description,routes.polyline.encodedPolyline,routes.travelAdvisory.speedReadingIntervals'},body:JSON.stringify(body)});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(j.error?.message||('HTTP '+res.status));
+    if(!j.routes?.length)throw new Error('ルートが見つかりませんでした。地名をもう少し詳しく(市町村名つきなど)入力してみてください。');
+    lastRoutes=j.routes.map(r=>analyze(r,dep)).sort((a,b)=>a.dur-b.dur);
+    renderRoutes(0);
+  }catch(e){msg.innerHTML=`<p class="err">エラー:${esc(e.message)}</p>`}
+  $('go').disabled=false;$('go').textContent='最適ルートを探す';
+};
+
+function analyze(r,dep){
+  const path=google.maps.geometry.encoding.decodePath(r.polyline.encodedPolyline).map(p=>[p.lat(),p.lng()]);
+  /* 判定用にルートを約40m間隔に細かくする(直線道路だと点が離れていて取締り区間を見逃すため) */
+  const fine=densify(path);
+  /* startPolylinePointIndex は 0 のとき省略される */
+  const iv=(r.travelAdvisory?.speedReadingIntervals||[]).map(v=>({s:v.startPolylinePointIndex||0,e:v.endPolylinePointIndex||0,sp:v.speed||'NORMAL'}));
+  let jamM=0,slowM=0;
+  iv.forEach(v=>{let m=0;for(let i=v.s;i<v.e&&i<path.length-1;i++)m+=dist(path[i],path[i+1]);if(v.sp==='TRAFFIC_JAM')jamM+=m;else if(v.sp==='SLOW')slowM+=m});
+  const zones=ZONES.filter(z=>passes(fine,z.dense)).map(z=>({z,a:isActive(z,dep)}));
+  const nearReps=reports.filter(rp=>fine.some(q=>Math.abs(q[0]-rp.lat)<.002&&dist(q,[rp.lat,rp.lng])<150));
+  return {path,iv,dur:sec(r.duration),stat:sec(r.staticDuration),km:(r.distanceMeters||0)/1000,desc:r.description||'',jamM,slowM,zones,nearReps};
+}
+
+function renderRoutes(sel){
+  routeLines.forEach(l=>l.setMap(null));routeLines=[];
+  const best=lastRoutes[0].dur;
+  $('routes').innerHTML=lastRoutes.map((r,i)=>{
+    const delay=Math.max(0,mins(r.dur-r.stat));
+    const tags=[i===0?'<span class="tag best">最速</span>':`<span class="tag rep">+${mins(r.dur-best)}分</span>`];
+    if(r.jamM>200)tags.push(`<span class="tag jam">渋滞 約${(r.jamM/1000).toFixed(1)}km</span>`);
+    if(r.slowM>300)tags.push(`<span class="tag slow">混雑 約${(r.slowM/1000).toFixed(1)}km</span>`);
+    r.zones.forEach(({z,a})=>tags.push(`<span class="tag ${a?'pol':'rep'}">${a?'重点時間帯:':'取締り区間:'}${esc(z.road)} ${esc(z.area)}</span>`));
+    r.nearReps.forEach(rp=>tags.push(`<span class="tag pol" style="background:${RTYPES[rp.t].c}">投稿:${esc(RTYPES[rp.t].n)}</span>`));
+    return `<div class="route ${i===sel?'best':''}" data-i="${i}"><div><span class="t">${mins(r.dur)}分</span> <span class="meta">${r.km.toFixed(1)}km${r.desc?'・'+esc(r.desc)+'経由':''}</span></div><div class="meta">渋滞による遅れ:${delay?'約'+delay+'分':'ほぼなし'}</div><div>${tags.join('')}</div></div>`}).join('')
+    +(lastRoutes.length===1?'<p class="note">候補は1本だけでした。</p>':'')
+    +'<p class="note">時間は渋滞を考慮したGoogleの予測です。取締り区間の判定は地図上のおおよその区間との重なりで出しています。</p>';
+  /* ルート線はタップを地図に通す(投稿モードでルート上をタップできるように) */
+  lastRoutes.forEach((r,i)=>{
+    if(i!==sel){routeLines.push(new google.maps.Polyline({path:r.path.map(([lat,lng])=>({lat,lng})),strokeColor:'#7f8c9c',strokeOpacity:.7,strokeWeight:5,zIndex:2,clickable:false,map}));return}
+    const segs=r.iv.length?r.iv:[{s:0,e:r.path.length-1,sp:'NORMAL'}];
+    segs.forEach(v=>routeLines.push(new google.maps.Polyline({path:r.path.slice(v.s,v.e+1).map(([lat,lng])=>({lat,lng})),strokeColor:SPEEDC[v.sp]||SPEEDC.NORMAL,strokeWeight:7,zIndex:3,clickable:false,map})));
+  });
+  const b=new google.maps.LatLngBounds();lastRoutes[sel].path.forEach(([lat,lng])=>b.extend({lat,lng}));map.fitBounds(b,40);
+}
+$('routes').addEventListener('click',e=>{const c=e.target.closest('.route');if(c)renderRoutes(+c.dataset.i)});
+
+renderZones();renderReps();
+if(KEY)loadMaps();
+setInterval(()=>{renderZones();renderReps()},60000);
+}
+</script>
+</body>
+</html>
