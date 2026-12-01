@@ -1,0 +1,57 @@
+name: Xに投稿する準備
+
+on:
+  push:
+    branches: [main]
+    paths: ["note-*.html"]
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "記事ファイル名（スペース区切り、例: note-finnish-cases.html）"
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 新しく追加された記事を探す
+        id: files
+        env:
+          INPUT_FILES: ${{ github.event.inputs.files }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            files="$INPUT_FILES"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            files=""
+          else
+            # 追加（A）された note-*.html だけ。更新や削除では投稿しない
+            files=$(git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'note-*.html' | tr '\n' ' ')
+          fi
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          echo "対象: ${files:-なし}"
+
+      - name: 投稿文を作って Issue で知らせる
+        if: steps.files.outputs.files != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILES: ${{ steps.files.outputs.files }}
+        run: |
+          python3 .github/scripts/x_share.py $FILES > out.txt
+          title=$(head -1 out.txt | sed 's/^ISSUE_TITLE=//')
+          if [ -z "$title" ]; then echo "対象の記事なし"; exit 0; fi
+          tail -n +2 out.txt > body.md
+          cat body.md
+          jq -n --argjson title "$title" --rawfile body body.md \
+            --arg assignee "${{ github.repository_owner }}" \
+            '{title: $title, body: $body, assignees: [$assignee]}' \
+            | gh api repos/${{ github.repository }}/issues --input - --jq .html_url
