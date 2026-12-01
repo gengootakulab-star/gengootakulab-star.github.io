@@ -136,7 +136,7 @@ def main(files):
         "内容を確認して「ポスト」を押してください。\n\n"
         "※ 公開直後はページの反映に1〜2分かかることがあります。リンクカードが出ない場合は少し待ってから投稿してください。\n\n"
         + "\n---\n\n".join(blocks)
-        + "\n投稿が済んだら、この Issue を閉じてください。\n"
+        + "\nこの Issue は自動で閉じています（閉じたままでもリンクは使えます）。\n"
     )
     print("ISSUE_TITLE=" + json.dumps("📣 Xに投稿: " + " / ".join(titles), ensure_ascii=False))
     print(body)

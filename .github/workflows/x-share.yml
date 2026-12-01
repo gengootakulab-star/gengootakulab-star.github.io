@@ -54,4 +54,9 @@ jobs:
           jq -n --argjson title "$title" --rawfile body body.md \
             --arg assignee "${{ github.repository_owner }}" \
             '{title: $title, body: $body, assignees: [$assignee]}' \
-            | gh api repos/${{ github.repository }}/issues --input - --jq .html_url
+            > issue.json
+          number=$(gh api repos/${{ github.repository }}/issues --input issue.json --jq .number)
+          echo "Issue #$number を作成"
+          # 通知が届いたあとは片付け不要にするため、すぐ閉じる（リンクは閉じても使える）
+          gh api -X PATCH repos/${{ github.repository }}/issues/$number \
+            -f state=closed -f state_reason=completed --jq .html_url
