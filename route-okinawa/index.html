@@ -60,6 +60,7 @@ a{color:#3b78e7}
 <header><h1>沖縄ルートナビ</h1><span class="sub">中南部〜那覇|渋滞・取締り重点区間・自分の投稿</span></header>
 <div id="map"><div class="ph" id="ph">APIキーを設定すると地図とリアルタイム渋滞が表示されます</div></div>
 <main>
+<div class="card" id="maperr" hidden style="border-color:var(--red);color:var(--red)"></div>
 
 <section class="card" id="keyCard">
   <h2>初回設定:Google APIキー</h2>
@@ -191,8 +192,27 @@ $('key').value=KEY;
 if(KEY)$('keyCard').querySelector('h2').textContent='Google APIキー(設定済み)';
 $('saveKey').onclick=()=>{KEY=$('key').value.trim();if(!KEY)return;store.set('apikey',KEY);loadMaps()};
 
+/* Maps JS のエラー内容(コンソールにしか出ない)を画面に表示する。スマホで原因を確かめるため */
+const MAPERR={
+ RefererNotAllowedMapError:'このページのURLがキーの「ウェブサイトの制限」に入っていません。制限欄に https://gengootakulab-star.github.io/* を追加して保存し、5分ほど待ってから開き直してください。',
+ ApiNotActivatedMapError:'「Maps JavaScript API」が有効になっていません。APIライブラリで有効にしてください。',
+ BillingNotEnabledMapError:'プロジェクトに請求先アカウントがリンクされていません。「お支払い」でリンクしてください。',
+ ApiTargetBlockedMapError:'キーの「APIの制限」で Maps JavaScript API が許可されていません。',
+ InvalidKeyMapError:'キーの文字列が正しくありません。コピーし直して入力してください。',
+ MissingKeyMapError:'キーが空です。',
+ ExpiredKeyMapError:'キーが無効になっています。新しいキーを作ってください。',
+ ProjectDeniedMapError:'プロジェクトが利用停止になっています。Google Cloud のお知らせをご確認ください。',
+ DeletedApiProjectMapError:'キーのプロジェクトが削除されています。'
+};
+const showMapErr=t=>{
+  const s=String(t);const m=s.match(/(\w+MapError)/);if(!m)return;
+  const site=(s.match(/authorized:\s*(\S+)/)||[])[1];
+  const box=$('maperr');box.hidden=false;
+  box.innerHTML=`<strong>地図のエラー:${esc(m[1])}</strong><br>${esc(MAPERR[m[1]]||'Google Cloud でキーの設定をご確認ください。')}${site?`<br><span class="note">このページのURL:${esc(site)}</span>`:''}`;
+};
+for(const lv of ['error','warn']){const o=console[lv].bind(console);console[lv]=(...a)=>{try{a.forEach(showMapErr)}catch(e){}o(...a)}}
 /* キーが拒否されたとき Maps JS が呼ぶ */
-window.gm_authFailure=()=>{$('msg').innerHTML='<p class="err">Google にAPIキーを拒否されました。キー、有効化したAPI、リファラー制限をご確認ください。</p>'};
+window.gm_authFailure=()=>{const box=$('maperr');if(box.hidden){box.hidden=false;box.innerHTML='<strong>Google にAPIキーを拒否されました。</strong><br>キー、有効化したAPI、ウェブサイトの制限、請求先アカウントをご確認ください。'}};
 
 function loadMaps(){
   if(window.google&&google.maps&&google.maps.Map){initMap();return}
