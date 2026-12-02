@@ -90,7 +90,7 @@ button:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
    <div>
     <h2 id="ovT">遊び方</h2>
     <div id="ovBody">
-     <p class="how">上から文字のタイルが降ってきます。<br><span class="legend">ក</span> 子音　<span class="legend v">◌ា</span> 母音・記号<br>タイルを<b>順番にタップ</b>して単語を作ると消えます。<br>どれかの列がてっぺんまで積もったら終わり。<br>「おだい」の単語を作るとボーナス！</p>
+     <p class="how">上から文字のタイルが降ってきます。<br><span class="legend">ក</span> 子音　<span class="legend v">◌ា</span> 母音・記号<br>タイルを<b>順番にタップ</b>して単語を作ると消えます。<br>盤面がぜんぶ埋まったら終わり。<br>「おだい」の単語を作るとボーナス！</p>
     </div>
     <button id="startBtn">はじめる</button>
    </div>
@@ -156,12 +156,12 @@ function place(t){
 function spawn(){
  refill();
  const ch=bag.shift();
- // 空きのある列を優先しつつ、たまに高い列にも落とす
+ // 低い列ほど落ちやすくする(空き段数の2乗で重みづけ)。盤面がぜんぶ埋まったら終わり
  const open=[...Array(C).keys()].filter(c=>grid[c].length<R);
  if(!open.length)return over();
- let c=open[Math.random()*open.length|0];
- if(Math.random()<.35){c=Math.random()*C|0}
- if(grid[c].length>=R)return over();
+ const wt=open.map(c=>(R-grid[c].length)**2);
+ let r=Math.random()*wt.reduce((a,b)=>a+b),c=open[open.length-1];
+ for(let k=0;k<open.length;k++){if((r-=wt[k])<0){c=open[k];break}}
  const el=document.createElement('div');
  el.className='tile'+(isV(ch)?' v':'');
  el.innerHTML='<i></i>';el.firstChild.textContent=show(ch);
@@ -171,10 +171,9 @@ function spawn(){
  board.appendChild(el);
  grid[c].push(t);
  requestAnimationFrame(()=>requestAnimationFrame(()=>place(t)));
- if(grid[c].length>=R)setTimeout(()=>{if(grid[c].length>=R&&running)over()},350);
  schedule();
 }
-function speed(){return Math.max(650,2000-score*3)}
+function speed(){return Math.max(1000,2600-score*2)}
 function schedule(){clearTimeout(timer);if(running&&!paused)timer=setTimeout(spawn,speed())}
 function tap(t){
  if(!running||paused)return;
@@ -245,5 +244,7 @@ $('hintBtn').addEventListener('click',()=>{
 });
 }
 </script>
+<!-- 閲覧数の集計(GoatCounter・Cookieなし)。コードは site.js の GC_CODE と同じ -->
+<script async data-goatcounter="https://dream.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
