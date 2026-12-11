@@ -7,6 +7,7 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # __pycache__ を作らない
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from x_share import x_len  # 既存の数え方(全角2・半角1・URL 23)をそのまま使う
 
