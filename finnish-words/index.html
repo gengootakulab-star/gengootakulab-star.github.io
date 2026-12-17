@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>フィンランド語 単語分解ツール | 語幹と格語尾に分ける | 言語オタクの多言語学習ラボ</title>
+<meta name="description" content="フィンランド語の単語を入れると、語幹・複数の印・格語尾・所有接尾辞などに分けて、15の格のどれなのかを日本語で説明します。子音の交替(katto → katolla)や母音の調和も表示。無料・登録不要。">
+<link rel="canonical" href="https://gengootakulab-star.github.io/finnish-words/">
+<link rel="icon" type="image/png" href="https://gengootakulab-star.github.io/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F4F0E7;--fg:#20364A;--sub:#77766F;--card:#fff;--line:#E6D6CB;--ac:#A6533D;--ca:#F0D5CA;--co:#D5DFE8;--s:#D2E3E1;--v:#DCE4D0;--t:#E4D6DE;--f:#EFE0BE;--a:#E6E2DA;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#16212C;--fg:#ECE8DF;--sub:#A3A8A8;--card:#1F2D3A;--line:#33465A;--ac:#E08A6E;--ca:#5A3A30;--co:#2C4258;--s:#2B4745;--v:#34452F;--t:#4A3547;--f:#5A4C2C;--a:#3A3D40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans JP",-apple-system,"Hiragino Sans",sans-serif;line-height:1.6;overflow-x:hidden}
+main{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+.back{font-size:13px;margin:0 0 4px}.back a,a{color:var(--ac)}.back a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:22px;margin:0 0 12px}
+.ipa{font-family:"Noto Sans","Segoe UI","Gentium Plus",serif;color:var(--ac)}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font-size:22px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+button{font:inherit;font-size:15px;min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:var(--ac);color:#fff;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.ex button{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:6px 12px;font-size:17px}
+.hint{font-size:12px;color:var(--sub);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.card h2{font-size:14px;color:var(--sub);margin:0 0 8px;font-weight:600}
+.big{font-size:30px;font-weight:500;word-break:break-all}
+.gl{font-size:18px;font-weight:700;margin:2px 0}
+.cand{padding:10px 0;border-top:1px solid var(--line)}.cand:first-of-type{border-top:0;padding-top:0}
+.ch-h{font-size:14px;margin:0 0 2px}.ch-h b{color:var(--ac)}
+.chars{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ch{border-radius:8px;padding:4px 8px;text-align:center;min-width:52px;min-height:44px;cursor:pointer;color:var(--fg);font-size:inherit;line-height:inherit;display:block}
+.ch b{display:block;font-size:24px;font-weight:500;line-height:1.5}
+.ch i{display:block;font-style:normal;font-size:10px;color:var(--sub)}
+.ch u{display:block;text-decoration:none;font-size:12px;color:var(--ac)}
+.ca{background:var(--ca)}.co{background:var(--co)}.s{background:var(--s)}.v{background:var(--v)}.t{background:var(--t)}.f{background:var(--f)}.a{background:var(--a)}
+.legend{font-size:12px;color:var(--sub)}.legend span{border-radius:6px;padding:1px 6px;margin-right:4px;color:var(--fg);display:inline-block;margin-top:4px}
+.nt{font-size:13px;color:var(--sub);margin:6px 0 0}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--ac)}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.tb th,.tb td{border-top:1px solid var(--line);padding:2px 4px;text-align:left;vertical-align:middle}
+.tb th{font-weight:500;font-size:12px;color:var(--sub);white-space:nowrap}
+.tb td button{background:none;color:var(--fg);padding:6px 4px;font-size:15px;text-align:left;width:100%;border-radius:6px;word-break:break-all}
+.tb td button.on{background:var(--v);font-weight:700}
+.tb .grp td{font-size:12px;color:var(--sub);background:var(--bg);padding:4px 6px}
+.warn{font-size:12px;color:var(--sub);margin-top:12px}
+#bd{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none}
+#sh{position:fixed;left:0;right:0;bottom:0;max-height:65vh;overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 -4px 20px rgba(0,0,0,.2)}
+#sh .tt{font-size:34px;line-height:1.4;font-weight:500;word-break:break-all}#sh .ss{font-size:13px;color:var(--sub)}#sh .pp{font-size:18px;margin:4px 0}#sh .bb{margin-top:8px;font-size:15px}
+#sh button{margin-top:12px;background:var(--line);color:var(--fg);width:100%}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="/">← 言語オタクの多言語学習ラボ</a></p>
+<h1>フィンランド語 単語分解</h1>
+<div class="row"><input id="q" lang="fi" placeholder="例: talossa" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="フィンランド語の単語"><button id="go">分解</button></div>
+<div class="ex" id="ex" lang="fi"></div>
+<p class="hint">色のついたブロックをタップすると、詳しい説明が出ます。活用表の形をタップすると、その形を分解します。</p>
+<div id="out"></div>
+<p class="warn">単語を、語幹・複数の印・格語尾・所有接尾辞・接語(-kin など)に分けて、15の格のどれなのかを示します。収録している名詞(約80語)は、すべての格の形から探します。収録していない語は、語尾の形から推定して分けるので、語幹の形は確かめられません。1つの形が、いくつかの格に当てはまることもあります(例: taloni は「私の家」「私の家の」「私の家々」)。動詞の活用には対応していません。日本語の意味と説明は、運営者がAIの助けを借りて作り、文法書や Wiktionary で確かめたものですが、ネイティブの方の確認はまだです。<br>間違いを見つけたら <a href="https://forms.gle/c2BxTpxS1v8K5iba6" target="_blank" rel="noopener">フォームで報告する</a>(アカウントは不要です)。<br>このページでは、閲覧数をCookieなしで集計しています(GoatCounter)。</p>
+<!-- ===== この言語の記事(サイトの data.js から自動で表示) ===== -->
+<section class="rn" aria-labelledby="rn-h">
+<p class="rn-en">NOTES</p>
+<h2 id="rn-h" class="rn-h">フィンランド語の記事</h2>
+<ul class="rn-list" id="rn-list"></ul>
+<a class="rn-all" href="/notes.html">記事の一覧を見る →</a>
+</section>
+<style>
+.rn{margin:32px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.rn-en{margin:0;font-family:Fraunces,Georgia,serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.rn-h{font-size:17px;line-height:1.45;margin:2px 0 10px;color:var(--fg)}
+.rn-list{list-style:none;margin:0;padding:0}
+.rn-list:empty{display:none}
+.rn-list li{margin:0 0 10px}
+.rn-list a{display:block;min-height:44px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(32,54,74,.06);text-decoration:none;color:var(--fg)}
+.rn-list a:active{opacity:.75}
+.rn-t{display:block;font-weight:700;font-size:15px;line-height:1.5}
+.rn-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.6;color:var(--sub);margin-top:4px}
+.rn-m{display:block;font-size:12px;color:var(--sub);margin-top:6px}
+.rn-all{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--ac)}
+.rn a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style>
+<script>
+(function(){
+  var LANGS=["FINNISH"], EXTRA=[], MAX=3;
+  var list=document.getElementById("rn-list");
+  fetch("/data.js").then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(src){
+    var notes=new Function(src+"\n;return NOTES;")();
+    var hit=notes.filter(function(n){
+      var l=[].concat(n.lang||[]);
+      return EXTRA.indexOf(n.href)>=0||l.some(function(x){return LANGS.indexOf(x)>=0;});
+    }).slice(0,MAX);
+    hit.forEach(function(n){
+      var li=document.createElement("li"),a=document.createElement("a");
+      a.href="/"+n.href.replace(/^\//,"");
+      var t=document.createElement("span");t.className="rn-t";t.textContent=n.title;a.appendChild(t);
+      if(n.desc){var d=document.createElement("span");d.className="rn-d";d.textContent=n.desc;a.appendChild(d);}
+      if(n.date){var m=document.createElement("span");m.className="rn-m";m.textContent=n.date.replace(/-/g,".");a.appendChild(m);}
+      li.appendChild(a);list.appendChild(li);
+    });
+  }).catch(function(){/* 読み込めないときは「記事の一覧を見る」だけを表示 */});
+})();
+</script>
+</main>
+<div id="bd"></div>
+<div id="sh" role="dialog" aria-modal="true" aria-labelledby="s1"><div class="ss" id="s1"></div><div class="tt" id="s2" lang="fi"></div><div class="pp" id="s3"></div><div class="bb" id="s4"></div><button id="x">閉じる</button></div>
+<script data-goatcounter="https://dream.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* ===== 名詞のデータ =====
+ [辞書形, 日本語, 弱い語幹(属格 -n の前), 強い語幹(様格 -na の前), 分格単数, 入格単数, 複数の語幹(弱), 複数の語幹(強), 分格複数, 属格複数, 入格複数, 設定]
+ 「|」は、語幹と語尾の区切りを自動で決められない形に入れています。
+ 設定: g=子音の交替, rev=逆の交替, np=複数なし, cap=大文字で書く, acc=対格(人称代名詞), nop=所有接尾辞なし, j=日本語の言い換え */
+const W=[
+["talo","家","talo","talo","taloa","taloon","taloi","taloi","taloja","talojen","taloihin"],
+["koulu","学校","koulu","koulu","koulua","kouluun","koului","koului","kouluja","koulujen","kouluihin"],
+["kylä","村","kylä","kylä","kylää","kylään","kyli","kyli","kyliä","kylien","kyliin"],
+["kala","魚","kala","kala","kalaa","kalaan","kaloi","kaloi","kaloja","kalojen","kaloihin"],
+["kissa","猫","kissa","kissa","kissaa","kissaan","kissoi","kissoi","kissoja","kissojen","kissoihin"],
+["koira","犬","koira","koira","koiraa","koiraan","koiri","koiri","koiria","koirien","koiriin"],
+["auto","車","auto","auto","autoa","autoon","autoi","autoi","autoja","autojen","autoihin"],
+["kirja","本","kirja","kirja","kirjaa","kirjaan","kirjoi","kirjoi","kirjoja","kirjojen","kirjoihin"],
+["sana","単語","sana","sana","sanaa","sanaan","sanoi","sanoi","sanoja","sanojen","sanoihin"],
+["sauna","サウナ","sauna","sauna","saunaa","saunaan","saunoi","saunoi","saunoja","saunojen","saunoihin"],
+["raha","お金","raha","raha","rahaa","rahaan","rahoi","rahoi","rahoja","rahojen","rahoihin"],
+["juna","列車","juna","juna","junaa","junaan","juni","juni","junia","junien","juniin"],
+["asema","駅","asema","asema","asemaa","asemaan","asemi","asemi","asemia","asemien","asemiin"],
+["opettaja","先生","opettaja","opettaja","opettajaa","opettajaan","opettaji","opettaji","opettajia","opettajien","opettajiin"],
+["ystävä","友だち","ystävä","ystävä","ystävää","ystävään","ystävi","ystävi","ystäviä","ystävien","ystäviin"],
+["isä","父","isä","isä","isää","isään","isi","isi","isiä","isien","isiin"],
+["metsä","森","metsä","metsä","metsää","metsään","metsi","metsi","metsiä","metsien","metsiin"],
+["päivä","日","päivä","päivä","päivää","päivään","päivi","päivi","päiviä","päivien","päiviin"],
+["kesä","夏","kesä","kesä","kesää","kesään","kesi","kesi","kesiä","kesien","kesiin"],
+["silmä","目","silmä","silmä","silmää","silmään","silmi","silmi","silmiä","silmien","silmiin"],
+["kirjasto","図書館","kirjasto","kirjasto","kirjastoa","kirjastoon","kirjastoi","kirjastoi","kirjastoja","kirjastojen","kirjastoihin"],
+["kahvi","コーヒー","kahvi","kahvi","kahvia","kahviin","kahvei","kahvei","kahveja","kahvien","kahveihin"],
+["tori","市場・広場","tori","tori","toria","toriin","torei","torei","toreja","torien","toreihin"],
+["bussi","バス","bussi","bussi","bussia","bussiin","bussei","bussei","busseja","bussien","busseihin"],
+["maa","国・土地","maa","maa","maata","maahan","mai","mai","maita","maiden","maihin"],
+["kuu","月","kuu","kuu","kuuta","kuuhun","kui","kui","kuita","kuiden","kuihin"],
+["tie","道","tie","tie","tietä","tiehen","tei","tei","teitä","teiden","teihin"],
+["työ","仕事","työ","työ","työtä","työhön","töi","töi","töitä","töiden","töihin"],
+["katto","屋根","kato","katto","kattoa","kattoon","katoi","kattoi","kattoja","kattojen","kattoihin",{g:"tt → t"}],
+["tyttö","女の子","tytö","tyttö","tyttöä","tyttöön","tytöi","tyttöi","tyttöjä","tyttöjen","tyttöihin",{g:"tt → t"}],
+["kauppa","店","kaupa","kauppa","kauppaa","kauppaan","kaupoi","kauppoi","kauppoja","kauppojen","kauppoihin",{g:"pp → p"}],
+["kukka","花","kuka","kukka","kukkaa","kukkaan","kuki","kukki","kukkia","kukkien","kukkiin",{g:"kk → k"}],
+["kirkko","教会","kirko","kirkko","kirkkoa","kirkkoon","kirkoi","kirkkoi","kirkkoja","kirkkojen","kirkkoihin",{g:"kk → k"}],
+["pankki","銀行","panki","pankki","pankkia","pankkiin","pankei","pankkei","pankkeja","pankkien","pankkeihin",{g:"kk → k"}],
+["katu","通り","kadu","katu","katua","katuun","kadui","katui","katuja","katujen","katuihin",{g:"t → d"}],
+["pöytä","机","pöydä","pöytä","pöytää","pöytään","pöydi","pöyti","pöytiä","pöytien","pöytiin",{g:"t → d"}],
+["maito","牛乳","maido","maito","maitoa","maitoon","maidoi","maitoi","maitoja","maitojen","maitoihin",{g:"t → d"}],
+["äiti","母","äidi","äiti","äitiä","äitiin","äidei","äitei","äitejä","äitien","äiteihin",{g:"t → d"}],
+["koti","家庭・うち","kodi","koti","kotia","kotiin","kodei","kotei","koteja","kotien","koteihin",{g:"t → d"}],
+["lehti","葉・新聞","lehde","lehte","lehteä","lehteen","lehdi","lehti","lehtiä","lehtien","lehtiin",{g:"t → d"}],
+["leipä","パン","leivä","leipä","leipää","leipään","leivi","leipi","leipiä","leipien","leipiin",{g:"p → v"}],
+["joki","川","joe","joke","jokea","jokeen","joi","joki","jokia","jokien","jokiin",{g:"k → (消える)"}],
+["ruoka","食べ物","ruoa","ruoka","ruokaa","ruokaan","ruoi","ruoki","ruokia","ruokien","ruokiin",{g:"k → (消える)"}],
+["aika","時間","aja","aika","aikaa","aikaan","ajoi","aikoi","aikoja","aikojen","aikoihin",{g:"k → j"}],
+["poika","男の子・息子","poja","poika","poikaa","poikaan","poji","poiki","poikia","poikien","poikiin",{g:"k → j"}],
+["ilta","夕方","illa","ilta","iltaa","iltaan","illoi","iltoi","iltoja","iltojen","iltoihin",{g:"lt → ll"}],
+["jalka","足","jala","jalka","jalkaa","jalkaan","jaloi","jalkoi","jalkoja","jalkojen","jalkoihin",{g:"lk → l"}],
+["lintu","鳥","linnu","lintu","lintua","lintuun","linnui","lintui","lintuja","lintujen","lintuihin",{g:"nt → nn"}],
+["ranta","岸・浜辺","ranna","ranta","rantaa","rantaan","rannoi","rantoi","rantoja","rantojen","rantoihin",{g:"nt → nn"}],
+["kaupunki","町・都市","kaupungi","kaupunki","kaupunkia","kaupunkiin","kaupungei","kaupunkei","kaupunkeja","kaupunkien","kaupunkeihin",{g:"nk → ng"}],
+["Helsinki","ヘルシンキ","helsingi","helsinki","helsinkiä","helsinkiin",0,0,0,0,0,{g:"nk → ng",np:1,cap:1}],
+["kieli","言語・舌","kiele","kiele","kieltä","kieleen","kieli","kieli","kieliä","kielten","kieliin"],
+["järvi","湖","järve","järve","järveä","järveen","järvi","järvi","järviä","järvien","järviin"],
+["nimi","名前","nime","nime","nimeä","nimeen","nimi","nimi","nimiä","nimien","nimiin"],
+["ovi","ドア","ove","ove","ovea","oveen","ovi","ovi","ovia","ovien","oviin"],
+["talvi","冬","talve","talve","talvea","talveen","talvi","talvi","talvia","talvien","talviin"],
+["suomi","フィンランド・フィンランド語","suome","suome","suomea","suomeen",0,0,0,0,0,{np:1,j:{iness:"フィンランドで",elat:"フィンランドから",ill:"フィンランドへ",transl:"フィンランド語で(言語)",part:"フィンランド語を"}}],
+["japani","日本・日本語","japani","japani","japania","japaniin",0,0,0,0,0,{np:1,j:{iness:"日本で",elat:"日本から",ill:"日本へ",transl:"日本語で(言語)",part:"日本語を"}}],
+["englanti","英語・イングランド","englanni","englanti","englantia","englantiin",0,0,0,0,0,{g:"nt → nn",np:1,j:{transl:"英語で(言語)",part:"英語を"}}],
+["vesi","水","vede","vete","vettä","veteen","vesi","vesi","vesiä","vesien","vesiin",{g:"t → d"}],
+["käsi","手","käde","käte","kättä","käteen","käsi","käsi","käsiä","käsien","käsiin",{g:"t → d"}],
+["vuosi","年","vuode","vuote","vuotta","vuoteen","vuosi","vuosi","vuosia","vuosien","vuosiin",{g:"t → d"}],
+["lapsi","子ども","lapse","lapse","las|ta","lapseen","lapsi","lapsi","lapsia","las|ten","lapsiin"],
+["huone","部屋","huonee","huonee","huone|tta","huoneeseen","huonei","huonei","huoneita","huoneiden","huoneisiin"],
+["perhe","家族","perhee","perhee","perhe|ttä","perheeseen","perhei","perhei","perheitä","perheiden","perheisiin"],
+["kone","機械","konee","konee","kone|tta","koneeseen","konei","konei","koneita","koneiden","koneisiin"],
+["nainen","女性","naise","naise","nais|ta","naiseen","naisi","naisi","naisia","nais|ten","naisiin"],
+["ihminen","人間","ihmise","ihmise","ihmis|tä","ihmiseen","ihmisi","ihmisi","ihmisiä","ihmis|ten","ihmisiin"],
+["hevonen","馬","hevose","hevose","hevos|ta","hevoseen","hevosi","hevosi","hevosia","hevos|ten","hevosiin"],
+["mies","男性","miehe","miehe","mies|tä","mieheen","miehi","miehi","miehiä","mies|ten","miehiin"],
+["kysymys","質問","kysymykse","kysymykse","kysymys|tä","kysymykseen","kysymyksi","kysymyksi","kysymyksiä","kysymys|ten","kysymyksiin"],
+["sydän","心臓・心","sydäme","sydäme","sydän|tä","sydämeen","sydämi","sydämi","sydämiä","sydämien","sydämiin"],
+["puhelin","電話","puhelime","puhelime","puhelin|ta","puhelimeen","puhelimi","puhelimi","puhelimia","puhelimien","puhelimiin"],
+["kuningas","王","kuninkaa","kuninkaa","kuningas|ta","kuninkaaseen","kuninkai","kuninkai","kuninkaita","kuninkaiden","kuninkaisiin",{g:"ng → nk",rev:1}],
+["hammas","歯","hampaa","hampaa","hammas|ta","hampaaseen","hampai","hampai","hampaita","hampaiden","hampaisiin",{g:"mm → mp",rev:1}],
+["minä","私","minu","minu","minua","minuun",0,0,0,0,0,{np:1,nop:1,acc:"minut"}],
+["sinä","あなた","sinu","sinu","sinua","sinuun",0,0,0,0,0,{np:1,nop:1,acc:"sinut"}],
+["hän","彼・彼女","häne","häne","hän|tä","häneen",0,0,0,0,0,{np:1,nop:1,acc:"hänet"}]
+];
+/* 名詞ではない、よく出る語 */
+const FUNC={on:"olla(ある・いる・〜である)の3人称単数「〜がある・〜である」",olen:"olla の1人称単数「私は〜である」",olet:"olla の2人称単数「あなたは〜である」",oli:"olla の過去形「〜があった・〜だった」",ja:"「そして・と」(接続詞)",mutta:"「しかし」(接続詞)",ei:"否定の動詞「〜ない」",kiitos:"「ありがとう」",hei:"「やあ・こんにちは」",moi:"「やあ・こんにちは」(くだけた言い方)"};
+/* 格の説明。gl は名詞のあとに付ける日本語、e は語尾の形 */
+const CASES={
+nom:{n:"主格",gl:"(が)",e:"なし(複数は -t)",b:"辞書に載っている形。文の主語などに使います。複数の主格は -t で終わります(talot 家々が)。"},
+gen:{n:"属格",gl:"の",e:"-n(複数は -en・-den・-ten など)",b:"「〜の」。持ち主を表します(talon katto 家の屋根)。後置詞の前や、完了する動作の目的語(「〜を」)にも使います。"},
+acc:{n:"対格",gl:"を",e:"-t(人称代名詞だけ)",b:"「〜を」。-t で終わる対格は、人称代名詞(minut 私を など)にだけあります。ふつうの名詞では、対格は主格や属格と同じ形になります。"},
+part:{n:"分格",gl:"を(部分)",e:"-a/-ä, -ta/-tä, -tta/-ttä",b:"量が決まっていないもの(kahvia いくらかのコーヒーを)、否定文の目的語、続いている動作の目的語、2以上の数のあと(kaksi taloa 家2軒)などに使います。よく使う格の1つです。"},
+iness:{n:"内格",gl:"の中で",e:"-ssa/-ssä",b:"中にいる「で」。同じ s を重ねます。"},
+elat:{n:"出格",gl:"の中から",e:"-sta/-stä",b:"中から出る「から」。s のあとに t。「〜について」の意味にもなります。"},
+ill:{n:"入格",gl:"の中へ",e:"母音を伸ばして -n、-hVn、-seen(複数は -in・-hin・-siin)",b:"中へ入る「へ」。最後の母音を伸ばして n を付けるのが基本です(talo → taloon)。1音節の語は -hVn(maa → maahan)、-e で終わる語の多くは -seen(huone → huoneeseen)になります。"},
+adess:{n:"所格",gl:"のところで",e:"-lla/-llä",b:"外・表面・そばの「で」。同じ l を重ねます。持ち主(minulla on koira 私には犬がいる)や、乗り物・道具(bussilla バスで)にも使います。"},
+ablat:{n:"離格",gl:"のところから",e:"-lta/-ltä",b:"外から離れる「から」。l のあとに t。「人から(もらう)」にも使います。"},
+allat:{n:"向格",gl:"のところへ",e:"-lle",b:"外へ向かう「へ」。-lle はどの単語でも同じ形です。「人に(あげる・言う)」にも使います。"},
+ess:{n:"様格",gl:"として",e:"-na/-nä",b:"「〜として」「〜のときに」。lapsena(子どもの頃に・子どもとして)。強い形の語幹に付きます。"},
+transl:{n:"変格",gl:"に(なる)",e:"-ksi(所有接尾辞の前では -kse-)",b:"「〜になる」「〜に変える」。言語名に付けると「〜語で」(suomeksi フィンランド語で)。"},
+abess:{n:"欠格",gl:"なしで",e:"-tta/-ttä",b:"「〜なしで」(rahatta お金なしで)。あまり使わない格です。"},
+comit:{n:"共格",gl:"と一緒に",e:"-ine-(+所有接尾辞)",b:"「〜と一緒に」。いつも複数の形で、ふつうは所有接尾辞を付けます(lapsineen 子どもたちと一緒に)。めったに使わない格です。"},
+instr:{n:"具格",gl:"で(手段)",e:"-n(複数)",b:"「〜で(手段・やり方)」。複数の形で、決まった言い方だけに残っています(omin silmin 自分の目で、käsin 手で)。"}
+};
+const ORDER=["nom","acc","gen","part","iness","elat","ill","adess","ablat","allat","ess","transl","abess","comit","instr"];
+const POSS=[["mme","私たちの"],["nne","あなたたちの"],["nsa","彼・彼女(ら)の"],["nsä","彼・彼女(ら)の"],["ni","私の"],["si","あなたの"]];
+const CLIT=[["kohan","〜かなあ(疑問+やわらげ)"],["köhän","〜かなあ(疑問+やわらげ)"],["kaan","(否定文で)〜も"],["kään","(否定文で)〜も"],["kin","〜も"],["han","〜だよね(強調・やわらげ)"],["hän","〜だよね(強調・やわらげ)"],["ko","〜か?(疑問)"],["kö","〜か?(疑問)"],["pa","(強調)"],["pä","(強調)"]];
+const VOW="aeiouyäö";
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lcp=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i};
+
+/* 1語の、すべての格の形を作る */
+function forms(e){const [nom,ja,w,s,part,ill,pw,ps,ppl,gpl,ipl,o={}]=e;
+ const h=/[aou]/.test(w)?'a':'ä',A=x=>x.replace(/A/g,h),L=[];
+ const add=(c,n,st,mk,en,gr)=>L.push({f:st+mk+en,c,n,st,mk,en,gr});
+ /* 「|」のない形は、語幹とのいちばん長い共通部分で区切る */
+ const split=(f,bases,pl,c,n)=>{let st,en;if(f.includes('|'))[st,en]=f.split('|');else{const k=Math.max(...bases.map(b=>lcp(b,f)));st=f.slice(0,k);en=f.slice(k)}
+  let mk='';if(pl&&en.length>1&&/^[ij]/.test(en)){mk=en[0];en=en.slice(1)}add(c,n,st,mk,en,'s')};
+ add('nom','sg',nom.toLowerCase(),'','','');
+ if(o.acc)split(o.acc,[w],0,'acc','sg');
+ add('gen','sg',w,'','n','w');
+ split(part,[s,w],0,'part','sg');
+ add('iness','sg',w,'',A('ssA'),'w');add('elat','sg',w,'',A('stA'),'w');split(ill,[s,w],0,'ill','sg');
+ add('adess','sg',w,'',A('llA'),'w');add('ablat','sg',w,'',A('ltA'),'w');add('allat','sg',w,'','lle','w');
+ add('ess','sg',s,'',A('nA'),'s');add('transl','sg',w,'','ksi','w');add('abess','sg',w,'',A('ttA'),'w');
+ if(!o.np){const b=pw.slice(0,-1),bs=ps.slice(0,-1);
+  add('nom','pl',w,'','t','w');split(gpl,[bs],1,'gen','pl');split(ppl,[bs],1,'part','pl');
+  add('iness','pl',b,'i',A('ssA'),'w');add('elat','pl',b,'i',A('stA'),'w');split(ipl,[bs],1,'ill','pl');
+  add('adess','pl',b,'i',A('llA'),'w');add('ablat','pl',b,'i',A('ltA'),'w');add('allat','pl',b,'i','lle','w');
+  add('ess','pl',bs,'i',A('nA'),'s');add('transl','pl',b,'i','ksi','w');add('abess','pl',b,'i',A('ttA'),'w');
+  add('comit','pl',bs,'i','ne','s');add('instr','pl',b,'i','n','w')}
+ return L.map(x=>({...x,e,f:x.f}))}
+const IDX={},ALL=new Map();
+W.forEach(e=>{const fs=forms(e);ALL.set(e,fs);fs.forEach(x=>{(IDX[x.f]=IDX[x.f]||[]).push(x)})});
+
+/* 所有接尾辞を外して探す */
+function withPoss(w){const out=[];
+ const tryR=(R,p,pj,vn)=>{
+  /* 主格・属格・複数主格 + 所有接尾辞: 強い語幹のまま(-n や -t は消える) */
+  if(!vn)W.forEach(e=>{const o=e[11]||{};if(o.nop||e[3]!==R)return;
+   out.push({e,c:'nom',n:'sg',st:R,mk:'',en:'',gr:'s',p,pj,drop:'nom'});
+   out.push({e,c:'gen',n:'sg',st:R,mk:'',en:'',gr:'s',p,pj,drop:'gen'});
+   if(!o.np)out.push({e,c:'nom',n:'pl',st:R,mk:'',en:'',gr:'s',p,pj,drop:'pl'})});
+  /* 入格・属格複数 + 所有接尾辞: 最後の -n が消える */
+  if(!vn)(IDX[R+'n']||[]).filter(x=>x.c==='ill'||(x.c==='gen'&&x.n==='pl')).forEach(x=>{if((x.e[11]||{}).nop)return;out.push({...x,en:x.en.slice(0,-1),p,pj,drop:'n'})});
+  (IDX[R]||[]).filter(x=>['part','iness','elat','adess','ablat','allat','ess','abess','comit'].includes(x.c)).forEach(x=>{if((x.e[11]||{}).nop)return;out.push({...x,p,pj})});
+  if(R.endsWith('kse'))(IDX[R.slice(0,-1)+'i']||[]).filter(x=>x.c==='transl').forEach(x=>{if((x.e[11]||{}).nop)return;out.push({...x,en:'kse',p,pj,drop:'kse'})})};
+ POSS.forEach(([p,pj])=>{if(w.length>p.length+1&&w.endsWith(p))tryR(w.slice(0,-p.length),p,pj,0)});
+ const m=w.match(/([aeiouyäö])\1n$/);if(m&&w.length>4)tryR(w.slice(0,-2),m[1]+'n','彼・彼女(ら)の',1);
+ return out}
+function look(w){return [...(IDX[w]||[]).map(x=>({...x})),...withPoss(w)]}
+function analyzeWord(w){let r=look(w);
+ CLIT.forEach(([c,cj])=>{if(w.length>c.length+1&&w.endsWith(c))look(w.slice(0,-c.length)).forEach(x=>r.push({...x,k:c,kj:cj}))});
+ const seen=new Set();return r.filter(x=>{const id=[x.e[0],x.c,x.n,x.st,x.mk,x.en,x.p||'',x.k||''].join('/');if(seen.has(id))return false;seen.add(id);return true})}
+
+/* 収録していない語: 語尾から推定する */
+const GUESS=[["ineen","comit"],["seen","ill"],["siin","ill"],["ssa","iness"],["ssä","iness"],["sta","elat"],["stä","elat"],["lla","adess"],["llä","adess"],["lta","ablat"],["ltä","ablat"],["lle","allat"],["ksi","transl"],["tta","abess"],["ttä","abess"],["hin","ill"]];
+function guess(w){let k='',kj='',x=w;
+ for(const [c,cj] of CLIT){if(c.length>=3&&x.length>c.length+3&&x.endsWith(c)){k=c;kj=cj;x=x.slice(0,-c.length);break}}
+ for(const [en,c] of GUESS){if(x.length>en.length+1&&x.endsWith(en))return{st:x.slice(0,-en.length),en,c,k,kj}}
+ let m=x.match(/([aeiouyäö])\1n$/);if(m&&x.length>4)return{st:x.slice(0,-2),en:m[1]+'n',c:'ill',k,kj,alt:'語幹の最後の母音を伸ばして n を付けた形に見えます。属格(-n)の可能性もあります。'};
+ if(/[aeiouyäö]n$/.test(x)&&x.length>3)return{st:x.slice(0,-1),en:'n',c:'gen',k,kj,alt:'-n で終わる形は、属格のほか、入格・具格・動詞の形のこともあります。'};
+ if(/[aeiouyäö]t$/.test(x)&&x.length>3)return{st:x.slice(0,-1),en:'t',c:'nom',pl:1,k,kj,alt:'-t で終わる形は、複数の主格のほか、動詞の形のこともあります。'};
+ return k?{st:x,en:'',c:'nom',k,kj}:null}
+
+/* ===== 表示 ===== */
+let INFO=[];const add=o=>INFO.push(o)-1;
+const cap=(e,t)=>(e[11]||{}).cap?t.charAt(0).toUpperCase()+t.slice(1):t;
+const label=x=>CASES[x.c].n+'・'+(x.n==='pl'?'複数':'単数');
+function gloss(x){const e=x.e,o=e[11]||{},ja=e[1].split('・')[0];
+ let g=(o.j&&o.j[x.c]&&x.n==='sg')?o.j[x.c]:ja+(x.n==='pl'?'(複数)':'')+CASES[x.c].gl;
+ if(x.pj)g=x.pj+g;if(x.kj)g+=' + '+x.kj;return g}
+function stemInfo(x){const e=x.e,o=e[11]||{},nom=cap(e,e[0]);let b=`辞書形は <b lang="fi">${esc(nom)}</b>(${esc(e[1])})。`;
+ const st=cap(e,x.st);if(st.toLowerCase()!==e[0].toLowerCase())b+=`格語尾の前では <b lang="fi">${esc(st)}-</b> の形になります。`;
+ if(o.g){if(o.rev)b+=`<br><b>子音の交替(逆の交替):</b> 辞書形では弱い形、語尾が付く形では強い形になります(${esc(o.g)})。`;
+  else{const weak=x.gr==='w';b+=`<br><b>子音の交替:</b> この単語は、${esc(o.g)} のように子音が変わります。この形の語幹は<b>${weak?'弱い形':'強い形'}</b>です。`+(weak?'語尾で音節が閉じる(子音で終わる)ときに弱い形になるのが、おおまかな目安です。':'')}}
+ if(x.n==='pl'&&x.mk==='')b+='<br>複数の印は、語尾のほうに含まれています。';
+ return{s:'語幹',t:st,p:esc(e[1]),b}}
+function harmony(x){if(!/[aä]/.test(x.en))return'';const back=/[aou]/.test(x.st+x.mk);return`<br><b>母音の調和:</b> 語幹に ${back?'a・o・u があるので、a の語尾':'a・o・u がないので、ä の語尾'}になります。`}
+function blocks(x){const e=x.e,out=[];
+ const blk=(cls,txt,sub,lab,o)=>out.push(`<button class="ch ${cls}" data-i="${add(o)}"><b lang="fi">${esc(txt)}</b>${sub?'<u>'+esc(sub)+'</u>':''}<i>${esc(lab)}</i></button>`);
+ const si=stemInfo(x);blk('ca',cap(e,x.st),e[1].split('・')[0],'語幹',si);
+ if(x.mk)blk('co',x.mk,'複数','複数の印',{s:'複数の印',t:x.mk,p:'',b:'名詞の複数を表す i です。母音と母音の間では j になります(taloja、talojen)。i の前で、語幹の最後の母音が変わったり消えたりすることがあります(kala → kaloissa、koira → koirissa)。<br>複数の主格だけは、i ではなく語尾の -t で複数を表します。'});
+ const C=CASES[x.c];let en=x.en||'—',body=C.b+harmony(x);
+ if(x.drop==='nom'||x.drop==='gen'||x.drop==='pl')body=`所有接尾辞の前では、${x.drop==='gen'?'属格の -n':x.drop==='pl'?'複数主格の -t':'主格の語尾(なし)'}は表に出ず、強い語幹に直接 -${esc(x.p)} が付きます。そのため、主格・属格・複数主格が同じ形になります。<br>`+body;
+ if(x.drop==='n')body='所有接尾辞の前では、語尾の最後の -n が消えます(taloon + ni → talooni)。<br>'+body;
+ if(x.drop==='kse')body='所有接尾辞の前では、-ksi が -kse- になります(taloksi + ni → talokseni)。<br>'+body;
+ if(x.n==='pl'&&x.c==='nom')body+='<br>ここでは -t が複数の印も兼ねています。';
+ blk('v',en,C.gl.replace(/[()]/g,''),C.n+(x.n==='pl'?'(複数)':''),{s:C.n+'の語尾',t:en,p:'語尾: '+esc(C.e),b:body});
+ if(x.p)blk('t',x.p,x.pj.replace(/の$/,''),'所有接尾辞',{s:'所有接尾辞',t:x.p,p:esc(x.pj),b:'「だれの」を表す部品で、格語尾のあとに付きます。-ni 私の、-si あなたの、-mme 私たちの、-nne あなたたちの、-nsa/-nsä 彼・彼女(ら)の。3人称は、母音で終わる語尾のあとでは、その母音を伸ばして -n を付けることもあります(talossaan 彼の家で)。'});
+ if(x.k)blk('f',x.k,'','接語',{s:'接語(クリティック)',t:x.k,p:esc(x.kj),b:'単語のいちばん最後に付いて、文の中での意味を少し足す部品です。-kin「〜も」、-kaan/-kään「(否定文で)〜も」、-ko/-kö「〜か?」、-han/-hän「〜だよね」、-pa/-pä(強調)。'});
+ return out.join('')}
+function table(e,hits){const fs=ALL.get(e),np=(e[11]||{}).np;
+ const cell=(c,n)=>{const xs=fs.filter(x=>x.c===c&&x.n===n);if(!xs.length)return'<td></td>';
+  return'<td>'+xs.map(x=>{const f=cap(e,x.f),on=hits.some(h=>h.e===e&&h.c===c&&h.n===n);return`<button lang="fi" data-w="${esc(f)}"${on?' class="on"':''}>${esc(f)}</button>`}).join('')+'</td>'};
+ const grp=[["よく使う格",["nom","acc","gen","part","iness","elat","ill","adess","ablat","allat"]],["慣れてきたら",["ess","transl"]],["あることだけ知っておけばOK",["abess","comit","instr"]]];
+ let h=`<table class="tb"><thead><tr><th>格</th><th>単数</th>${np?'':'<th>複数</th>'}</tr></thead><tbody>`;
+ grp.forEach(([g,cs])=>{h+=`<tr class="grp"><td colspan="${np?2:3}">${g}</td></tr>`;cs.forEach(c=>{if(!fs.some(x=>x.c===c))return;h+=`<tr><th>${CASES[c].n}</th>${cell(c,'sg')}${np?'':cell(c,'pl')}</tr>`})});
+ return h+'</tbody></table>'}
+function analyze(tok){const w=tok.toLowerCase();
+ if(FUNC[w])return`<div class="card"><h2>単語</h2><div class="big" lang="fi">${esc(tok)}</div><div class="gl">${esc(FUNC[w])}</div><div class="nt">名詞ではないので、格には分けません。</div></div>`;
+ const rs=analyzeWord(w);
+ if(!rs.length){const g=guess(w);
+  let h=`<div class="card"><h2>単語</h2><div class="big" lang="fi">${esc(tok)}</div><div class="nt">収録している名詞の中には見つかりませんでした。</div></div>`;
+  if(!g)return h+'<div class="card">格語尾が見つかりませんでした。辞書形(主格)か、動詞などの名詞ではない語かもしれません。</div>';
+  const C=CASES[g.c],out=[],blk=(cls,txt,sub,lab,o)=>out.push(`<button class="ch ${cls}" data-i="${add(o)}"><b lang="fi">${esc(txt)}</b>${sub?'<u>'+esc(sub)+'</u>':''}<i>${esc(lab)}</i></button>`);
+  blk('a',g.st,'','語幹(推定)',{s:'語幹(推定)',t:g.st,p:'',b:'収録していない語なので、語幹の形は確かめられません。辞書形は、子音の交替などで、この形と違うことがあります。語幹の最後の i は、複数の印のこともあります。'});
+  if(g.en)blk('v',g.en,C.gl.replace(/[()]/g,''),C.n+(g.pl?'(複数)':'')+'?',{s:C.n+'の語尾(推定)',t:g.en,p:'語尾: '+esc(C.e),b:(g.alt?g.alt+'<br>':'')+C.b});
+  if(g.k)blk('f',g.k,'','接語',{s:'接語(クリティック)',t:g.k,p:esc(g.kj),b:'単語のいちばん最後に付いて、意味を少し足す部品です。'});
+  return h+`<div class="card"><h2>分解(語尾からの推定)</h2><div class="ch-h"><b>${C.n}${g.pl?'・複数':''}</b> かもしれません</div><div class="chars">${out.join('')}</div><div class="nt">語尾の形だけから推定しています。たまたま同じ文字で終わる、別の語のこともあります。</div></div>`}
+ const ents=[...new Set(rs.map(x=>x.e))];
+ let h=`<div class="card"><h2>単語</h2><div class="big" lang="fi">${esc(tok)}</div>`+
+  `<div class="gl">${esc(gloss(rs[0]))}</div><div class="legend">辞書形: ${ents.map(e=>`<span lang="fi" style="padding:0">${esc(cap(e,e[0]))}</span>(${esc(e[1])})`).join('、')}${rs.length>1?` ・ 分け方の候補: ${rs.length}`:''}</div></div>`;
+ h+='<div class="card"><h2>語幹と語尾に分解</h2>'+rs.map((x,i)=>`<div class="cand"><div class="ch-h">${rs.length>1?'候補'+(i+1)+': ':''}<b>${label(x)}</b>${x.p?' + 所有接尾辞':''}${x.k?' + 接語':''} 「${esc(gloss(x))}」</div><div class="chars">${blocks(x)}</div></div>`).join('')+
+  '<div class="legend" style="margin-top:8px"><span class="ca">語幹</span><span class="co">複数の印</span><span class="v">格語尾</span><span class="t">所有接尾辞</span><span class="f">接語</span></div>'+
+  (rs.length>1?'<div class="nt">同じ形が、いくつかの格に当てはまります。どれになるかは、文の中で決まります。</div>':'')+'</div>';
+ ents.forEach(e=>{h+=`<div class="card"><details open><summary>活用表: <span lang="fi" style="margin:0 4px">${esc(cap(e,e[0]))}</span>(${esc(e[1])})の格</summary>${table(e,rs)}</details></div>`});
+ return h}
+const $=id=>document.getElementById(id);
+function run(){INFO=[];const toks=$('q').value.normalize('NFC').split(/\s+/).map(t=>t.replace(/[^A-Za-zÅÄÖåäöŠšŽž-]/g,'')).filter(Boolean);
+ $('out').innerHTML=toks.length?toks.map(analyze).join(''):'<div class="card">フィンランド語の単語を入力してください。</div>'}
+function show(i){const o=INFO[i];if(!o)return;$('s1').textContent=o.s;$('s2').textContent=o.t;$('s3').innerHTML=o.p;$('s4').innerHTML=o.b;$('sh').style.display='block';$('bd').style.display='block';$('x').focus()}
+function hide(){$('sh').style.display='none';$('bd').style.display='none'}
+$('out').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){show(+t.dataset.i);return}
+ const b=e.target.closest('[data-w]');if(b){$('q').value=b.dataset.w;hide();run();window.scrollTo({top:0,behavior:'smooth'})}});
+$('bd').onclick=hide;$('x').onclick=hide;$('go').onclick=()=>{hide();run()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){hide();run()}});
+const EX=['talossa','Helsingissä','katolla','kirjoissa','Suomeen','minulla','kissani','lapsineen','suomeksi','kaupungistakin'];
+EX.forEach(w=>{const b=document.createElement('button');b.textContent=w;b.onclick=()=>{$('q').value=w;hide();run()};$('ex').appendChild(b)});
+$('q').value=EX[0];run();
+</script>
+</body>
+</html>
