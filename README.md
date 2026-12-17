@@ -17,8 +17,9 @@
 | インドネシア語 単語クイズ | カテゴリーや場面ごとの例文で単語を学び、ストックした単語からクイズを出します。日→インドネシア語、インドネシア語→日を選べます。 | [開く](https://gengootakulab-star.github.io/indonesian-quiz/) |
 | スワヒリ語 動詞の分解・組み立て | スワヒリ語の動詞を、主語・時制・目的語・語根などに色分けして分解します。「だれが」「いつ」「だれを」を選んで、動詞を組み立てることもできます。 | [開く](https://gengootakulab-star.github.io/swahili-words/) |
 | モンゴル文字 縦書き単語帳 | キリル文字・日本語・英語・ローマ字で検索して、モンゴルの伝統文字を縦書きで表示します。1文字ずつに分けて、語頭・語中・語末で変わる形も確かめられます。 | [開く](https://gengootakulab-star.github.io/mongol-bichig/) |
+| フィンランド語 単語分解 | フィンランド語の単語を、語幹・複数の印・格語尾・所有接尾辞・接語に分けて、15の格のどれなのかを説明します。子音の交替(katto → katolla)と母音の調和も表示します。 | [開く](https://gengootakulab-star.github.io/finnish-words/) |
 
-ツールごとのソースは、それぞれ別のリポジトリにあります(`myanmar-words`、`khmer-words`、`indonesian-quiz`、`swahili-words`、`mongol-bichig`)。
+ツールごとのソースは、それぞれ別のリポジトリにあります(`myanmar-words`、`khmer-words`、`indonesian-quiz`、`swahili-words`、`mongol-bichig`)。フィンランド語 単語分解だけは、このリポジトリの `finnish-words/` にあります。
 
 ## NOTES(記事)
 
@@ -62,6 +63,7 @@ style.css         共通のスタイル
 sitemap.xml       検索エンジン向けのサイトマップ
 robots.txt        クローラー向けの設定
 icon*.png         アイコン
+finnish-words/    フィンランド語 単語分解(1ファイル完結のツール)
 ```
 
 > ⚠️ `data.js` と `sitemap.xml` を書き換えるときは、**必ずリポジトリにある最新版を元にしてください。** 古い版を元にすると、一覧から記事やツールが消えてしまいます。
