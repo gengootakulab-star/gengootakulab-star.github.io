@@ -44,6 +44,9 @@ a.card:hover{border-color:var(--ac)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sand);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.chips .n{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--bg);color:var(--mute);font-size:12px;line-height:20px;text-align:center}
+.chips button[aria-pressed=true] .n{background:#fff;color:var(--ac)}
+@media(max-width:480px){.lang-chips{gap:6px}.lang-chips button{padding:0 12px}}
 .more{display:inline-block;margin-top:20px;font:500 13px Fraunces,Georgia,serif;letter-spacing:.14em}
 .about{background:var(--sand);border-radius:var(--r);padding:28px 24px}
 .page{padding-top:48px;padding-bottom:24px}.page h1{font-size:28px;margin:6px 0 12px}
