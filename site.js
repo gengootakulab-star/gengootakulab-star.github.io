@@ -17,10 +17,12 @@ return`<${tag}${at}><span class="en">${langs(o).map(esc).join(" · ")} · ${esc(
 function list(id,items,kind,keys){const el=document.getElementById(id);if(!el)return;
 const draw=f=>{el.innerHTML=items.filter(f).map(o=>card(o,kind)).join("")};draw(()=>true);
 const fb=document.getElementById(id+"-filter");if(!fb)return;
-const vals=[...new Set(items.flatMap(o=>keys(o)))];
-fb.innerHTML=["すべて",...vals].map((v,i)=>`<button aria-pressed="${i===0}">${esc(v)}</button>`).join("");
+/* data-by="lang" の絞り込み(トップページ)は、言語だけのチップにして件数も出します */
+const byLang=fb.dataset.by==="lang",k=byLang?o=>[o.tags[0]]:keys;
+const vals=[...new Set(items.flatMap(k))],cnt=v=>items.filter(o=>k(o).includes(v)).length;
+fb.innerHTML=["すべて",...vals].map((v,i)=>`<button type="button" data-v="${esc(v)}" aria-pressed="${i===0}">${esc(v)}${byLang?`<span class="n">${i?cnt(v):items.length}</span>`:""}</button>`).join("");
 fb.onclick=e=>{const b=e.target.closest("button");if(!b)return;fb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-const v=b.textContent;draw(o=>v==="すべて"||keys(o).includes(v))}}
+const v=b.dataset.v;draw(o=>v==="すべて"||k(o).includes(v))}}
 list("tools",TOOLS,"tool",o=>o.tags);
 list("notes",NOTES,"note",o=>[...langs(o),o.theme]);
 
