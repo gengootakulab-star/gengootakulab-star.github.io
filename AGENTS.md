@@ -8,7 +8,7 @@
 - 公開URL: https://gengootakulab-star.github.io/
 - 語学が好きな個人が運営するサイトです。学習中の発見を「NOTES」(記事)に記録し、AI を使って作った言語学習ツールを公開しています。
 - **GitHub Pages** で `main` ブランチをそのまま公開しています。ビルドの工程はなく、HTML・CSS・JavaScript をそのまま配信する静的サイトです(npm などの依存パッケージもありません)。
-- ツールの多く(`myanmar-words`、`khmer-words`、`indonesian-quiz`、`swahili-words`、`mongol-bichig`)は、**それぞれ別のリポジトリ**にあり、`/リポジトリ名/` で公開されています。このリポジトリにあるのは、トップページ・一覧・記事と、一部の小さなアプリだけです。
+- ツールの多く(`myanmar-words`、`khmer-words`、`indonesian-quiz`、`swahili-words`、`mongol-bichig`)は、**それぞれ別のリポジトリ**にあり、`/リポジトリ名/` で公開されています。このリポジトリにあるのは、トップページ・一覧・記事と、一部の小さなアプリ(`finnish-words/`、`games/khmer-drop/` など)だけです。
 - 読者は日本語話者の語学学習者です。ページの文章、コミットメッセージ、PR、レビューコメントは **日本語** で書きます。
 
 ## ファイル構成
@@ -28,6 +28,7 @@ robots.txt            クローラー向けの設定
 icon-*.png, *.jpg     アイコンと記事用の画像
 googled*.html         Google Search Console の所有確認用(消さない)
 games/khmer-drop/     クメール文字おちもの(1ファイル完結のゲーム。ツール一覧に載っている)
+finnish-words/        フィンランド語 単語分解(1ファイル完結のツール。ツール一覧に載っている)
 route-okinawa/        沖縄ルートナビ(個人用。noindex で、一覧にもサイトマップにも載せない)
 .github/workflows/x-share.yml  main に note-*.html が追加されたとき、X 投稿用リンクを Issue で知らせる
 .github/scripts/x_share.py     上のワークフローが使う、投稿文とリンクを作るスクリプト
