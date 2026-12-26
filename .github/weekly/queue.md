@@ -37,7 +37,7 @@
 |---|---|---|---|
 | 2026-12-11 | ④ モンゴル文字の始まりは、ハンコの便利さの話だった(『元史』) | article13 / note-mongolian-script.html | 告知のみ(動作確認として手動で実行) |
 | 2026-12-21 | ⑤ 推しの発音記号「ʔ」の話 | article10 / note-ipa.html | #15 |
-| 2026-12-26 | 言葉の「非合理」には理由があった | article16 / note-why-irregular.html | (PR作成後に記入) |
+| 2026-12-26 | 言葉の「非合理」には理由があった | article16 / note-why-irregular.html | #17 |
 
 ## 投稿済み(ネタ帳には入れない)
 
