@@ -1,11 +1,11 @@
 # STYLE.md
 
 画像を作るときの決まりと、採用した画風の記録です。**画像を作る前に必ず読み、プロンプトに反映します。**
-採用が決まるたびに書き足します。「(仮)」は、運営者がまだ決めていない項目です。
+採用が決まるたびに書き足します。
 
 ## 1. 基本ルール
 
-- **配色**: 白ベース + メイン1色 + アクセント1色
+- **配色**: 白ベース + メイン1色 + アクセント1色(このサイトに載せる画像だけは、白の代わりにサイトの背景色をベースにする)
 - **雰囲気**: ベージュ × 茶の、エレガント・ナチュラル
 - **文字**: 明朝体 + 細い英字
 - **形**: 円形・アーチ型の切り抜き
@@ -15,11 +15,12 @@
 
 | 役割 | hex | 使うところ |
 |---|---|---|
-| ベース(白) | `#FFFFFF` | 背景・余白 |
-| メイン(ベージュ)(仮) | `#E6D6CB` | 広めの面、円・アーチの地 |
-| アクセント(茶)(仮) | `#A6533D` | 文字、細い線、目立たせる1か所 |
+| ベース(白) | `#FFFFFF` | 背景・余白(ふだんはこちら) |
+| ベース(サイト用) | `#F4F0E7` | このサイトに載せる画像の背景・余白 |
+| メイン(ベージュ) | `#E6D6CB` | 広めの面、円・アーチの地 |
+| アクセント(茶) | `#A6533D` | 文字、細い線、目立たせる1か所 |
 
-ベージュと茶は、サイトの `style.css` の `--sand` と `--ac` に合わせた値です。
+サイト用のベース・ベージュ・茶は、`style.css` の `--bg`・`--sand`・`--ac` と同じ値です。
 
 ### 採用した画風・構図
 
@@ -62,7 +63,7 @@ STYLE
 3. If text is required: Japanese in a Mincho serif typeface, Latin letters in a thin, light typeface. Exact text: "[___]"
 
 LIGHT AND COLOR
-1. Base: white #FFFFFF.
+1. Base: [white #FFFFFF / for images on this website: warm off-white #F4F0E7].
 2. Main color: beige #E6D6CB.
 3. Accent color: brown #A6533D, used sparingly.
 4. No other dominant colors.
